@@ -10,7 +10,7 @@ export default function Header() {
           href="/" 
           className="font-mono text-xl font-bold tracking-wider hover:opacity-80 transition-opacity"
         >
-          Keity's homepage<span className="text-cyan-400"></span>
+          Keity's homepage
         </Link>
 
         {/* ナビゲーションリンク */}
