@@ -1,58 +1,51 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import PageHeader from "@/components/ui/PageHeader";
+import { works } from "@/data/works";
+
+export const metadata: Metadata = { title: "WORKS" };
+
+// カードの上の色帯をローテーション
+const accents = ["bg-sun", "bg-aqua", "bg-pink", "bg-lilac"];
+
 export default function WorksPage() {
-  // 実績データの雛形（後から自由に追加・編集可能）
-  const works = [
-    {
-      title: "Personal Website",
-      category: "Web Development",
-      description: "Next.jsとTailwind CSSを用いて構築した個人の活動拠点サイト。",
-      tech: ["Next.js", "TypeScript", "Tailwind CSS"],
-    },
-    {
-      title: "Project Alpha",
-      category: "Application / Tool",
-      description: "日々の開発や研究の中で制作したツール・成果物の概要。",
-      tech: ["React", "Node.js"],
-    },
-  ];
-
   return (
-    <div className="max-w-4xl mx-auto px-6 py-16">
-      <h1 className="text-3xl font-bold font-mono text-white mb-2">
-        Works<span className="text-cyan-400">.</span>
-      </h1>
-      <p className="text-gray-400 font-mono text-sm mb-12">
-        Selected projects & achievements
-      </p>
-
-      {/* 成果物の格子状陳列（グリッドレイアウト） */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {works.map((work, index) => (
-          <div 
-            key={index} 
-            className="bg-[#111620] border border-gray-800/80 rounded-xl p-6 hover:border-cyan-500/50 transition-colors group flex flex-col justify-between"
-          >
-            <div>
-              <span className="text-xs font-mono text-cyan-400 tracking-wider uppercase">
-                {work.category}
-              </span>
-              <h2 className="text-xl font-bold text-white mt-2 group-hover:text-cyan-300 transition-colors">
-                {work.title}
-              </h2>
-              <p className="text-gray-400 text-sm mt-3 leading-relaxed">
-                {work.description}
-              </p>
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              {work.tech.map((t, i) => (
-                <span key={i} className="text-xs font-mono bg-gray-800/60 text-gray-300 px-2.5 py-1 rounded-md border border-gray-700/50">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
+    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <PageHeader label="WORKS" sub="さくひん" color="sun" />
+      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {works.map((w, i) => (
+          <li key={w.slug}>
+            <Link
+              href={`/works/${w.slug}`}
+              className="group flex h-full flex-col overflow-hidden rounded-[2rem] border-4 border-white bg-paper shadow-sm transition-transform hover:-translate-y-1"
+            >
+              <div
+                className={`flex h-32 items-center justify-center ${accents[i % accents.length]} text-4xl font-black text-white/90`}
+              >
+                {w.title.replace(/（.*?）/, "").slice(0, 1)}
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <div className="flex items-center justify-between text-xs font-bold">
+                  <span className="text-aqua">{w.category}</span>
+                  <span className="font-mono text-ink-soft">{w.year}</span>
+                </div>
+                <h2 className="mt-1 text-lg font-black group-hover:text-pink">{w.title}</h2>
+                <p className="mt-2 flex-1 text-sm text-ink-soft">{w.summary}</p>
+                <ul className="mt-4 flex flex-wrap gap-1.5">
+                  {w.tech.map((t) => (
+                    <li
+                      key={t}
+                      className="rounded-full bg-cream px-2.5 py-0.5 text-[11px] font-bold"
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

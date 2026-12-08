@@ -1,16 +1,27 @@
 import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Geist_Mono, Zen_Maru_Gothic } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layouts/Header";
+import Footer from "@/components/layouts/Footer";
+import { siteName } from "@/data/site";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
+const zenMaru = Zen_Maru_Gothic({
+  variable: "--font-maru",
+  weight: ["400", "700", "900"],
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
-  title: "keity's homepage",
-  description: "Personal Website",
+  title: {
+    default: siteName,
+    template: `%s | ${siteName}`,
+  },
+  description: "Keity（tanigomega）の個人サイト",
 };
 
 export default function RootLayout({
@@ -20,11 +31,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body className={`${geistMono.variable} bg-[#0a0d12] text-gray-100 min-h-screen flex flex-col antialiased`}>
+      <body
+        className={`${geistMono.variable} ${zenMaru.variable} flex min-h-screen flex-col font-sans antialiased`}
+      >
         <Header />
-        <main className="flex-grow">
-          {children}
-        </main>
+        <main className="flex-grow">{children}</main>
+        <Footer />
       </body>
     </html>
   );

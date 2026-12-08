@@ -1,69 +1,139 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { navItems } from "@/data/site";
+import { news } from "@/data/news";
+import { works } from "@/data/works";
+import { visibleLinks } from "@/data/links";
+import NewsList from "@/components/ui/NewsList";
+import { colorClasses } from "@/components/ui/colors";
+
+// TOPのバナーに並べるセクション（NEWS はすぐ下に一覧があるので除く）
+const banners = navItems.filter((item) => item.href !== "/news");
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      {/* メインビジュアル。画像ができたらここを差し替えます */}
+      <section className="relative mt-6 overflow-hidden rounded-[2.5rem] border-4 border-white bg-gradient-to-br from-pink-soft via-sun-soft to-aqua-soft shadow-[0_12px_0_0_var(--color-pink-soft)] sm:mt-10">
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="animate-float absolute -left-10 top-10 h-44 w-44 rounded-full bg-pink/30" />
+          <div className="animate-float absolute right-8 top-6 h-28 w-28 rounded-full bg-aqua/30 [animation-delay:-2s]" />
+          <div className="animate-float absolute bottom-8 left-1/3 h-20 w-20 rounded-full bg-sun/50 [animation-delay:-4s]" />
+          <div className="animate-float absolute -bottom-12 right-1/4 h-52 w-52 rounded-full bg-lilac/25 [animation-delay:-1s]" />
+        </div>
+        <div className="relative flex min-h-[420px] flex-col items-center justify-center px-6 py-16 text-center sm:min-h-[520px]">
+          <p className="rounded-full bg-white px-4 py-1 text-xs font-bold tracking-widest text-pink">
+            WELCOME!
+          </p>
+          <h1 className="mt-5 text-5xl font-black leading-tight tracking-wide sm:text-7xl">
+            <span className="text-pink">K</span>
+            <span className="text-aqua">e</span>
+            <span className="text-sun">i</span>
+            <span className="text-lilac">t</span>
+            <span className="text-pink">y</span>
+            <span className="block text-3xl sm:text-5xl">&apos;s homepage</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 max-w-md font-bold text-ink-soft">
+            つくったもの、つくっているもの。
+            <br />
+            Keity の活動をまとめています。
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </section>
+
+      {/* NEWS */}
+      <section className="mt-16 rounded-[2rem] bg-paper p-6 shadow-sm sm:p-10">
+        <div className="mb-4 flex items-end justify-between">
+          <h2 className="text-2xl font-black tracking-widest">
+            NEWS<span className="ml-3 text-sm text-pink">おしらせ</span>
+          </h2>
+          <Link
+            href="/news"
+            className="flex items-center gap-1 text-sm font-bold text-pink hover:underline"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            一覧へ <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
         </div>
-      </main>
+        <NewsList items={news.slice(0, 3)} />
+      </section>
+
+      {/* 各ページへのバナー */}
+      <section className="mt-16">
+        <h2 className="sr-only">コンテンツ</h2>
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {banners.map((item) => {
+            const c = colorClasses[item.color];
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className={`group relative flex h-36 flex-col justify-center overflow-hidden rounded-[2rem] border-4 border-white ${c.soft} px-8 shadow-sm transition-transform hover:-translate-y-1`}
+                >
+                  <div
+                    aria-hidden
+                    className={`absolute -right-6 -top-6 h-28 w-28 rounded-full ${c.bg} opacity-40 transition-transform group-hover:scale-110`}
+                  />
+                  <span className="relative text-3xl font-black tracking-widest">
+                    {item.label}
+                  </span>
+                  <span className={`relative mt-1 text-sm font-bold ${c.text}`}>{item.sub}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* WORKS ピックアップ */}
+      <section className="mt-16">
+        <div className="mb-6 flex items-end justify-between">
+          <h2 className="text-2xl font-black tracking-widest">
+            PICK UP<span className="ml-3 text-sm text-sun-deep">ピックアップ</span>
+          </h2>
+          <Link
+            href="/works"
+            className="flex items-center gap-1 text-sm font-bold text-pink hover:underline"
+          >
+            WORKS へ <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        </div>
+        <ul className="grid gap-5 md:grid-cols-3">
+          {works.slice(0, 3).map((w) => (
+            <li key={w.slug}>
+              <Link
+                href={`/works/${w.slug}`}
+                className="block h-full rounded-[1.5rem] bg-paper p-6 shadow-sm transition-transform hover:-translate-y-1"
+              >
+                <span className="text-xs font-bold text-aqua">{w.category}</span>
+                <h3 className="mt-1 text-lg font-black">{w.title}</h3>
+                <p className="mt-2 text-sm text-ink-soft">{w.summary}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {visibleLinks.length > 0 && (
+        <section className="mt-16 text-center">
+          <h2 className="text-2xl font-black tracking-widest">
+            FOLLOW ME<span className="ml-3 text-sm text-aqua">フォローしてね</span>
+          </h2>
+          <ul className="mt-6 flex flex-wrap justify-center gap-3">
+            {visibleLinks.map((l) => (
+              <li key={l.name}>
+                <a
+                  href={l.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block rounded-full bg-ink px-6 py-2.5 font-bold text-white transition-colors hover:bg-pink"
+                >
+                  {l.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
