@@ -5,9 +5,9 @@ export default function BackLink({ href, label }: { href: string; label: string 
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-2.5 font-bold text-white transition-colors hover:bg-pink"
+      className="group inline-flex items-center gap-2 font-mono text-sm text-muted transition-colors hover:text-accent"
     >
-      <ArrowLeft className="h-4 w-4" aria-hidden />
+      <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" aria-hidden />
       {label}
     </Link>
   );

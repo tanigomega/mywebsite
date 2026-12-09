@@ -1,21 +1,25 @@
-// 作品一覧。slug は URL（/works/[slug]）になります。
+// 作品一覧（音楽・映像もここにまとめます）。slug は URL（/works/[slug]）になります。
+
+export const workCategories = ["Web", "Game", "3DCG", "Music", "Movie"] as const;
+export type WorkCategory = (typeof workCategories)[number];
 
 export type Work = {
   slug: string;
   title: string;
-  category: string;
+  category: WorkCategory;
   year: string;
   summary: string; // 一覧に出る短い説明
   body: string[]; // 個別ページの本文（段落ごと）
   tech: string[];
   url?: string; // 公開先やリポジトリ
+  youtubeId?: string; // 例: https://www.youtube.com/watch?v=XXXX の XXXX。入れると個別ページで再生できます
 };
 
 export const works: Work[] = [
   {
     slug: "personal-website",
     title: "Personal Website",
-    category: "Web Development",
+    category: "Web",
     year: "2026",
     summary: "Next.js と Tailwind CSS で作った個人サイト。このサイトです。",
     body: [
@@ -41,6 +45,24 @@ export const works: Work[] = [
     summary: "サンプルの作品です。src/data/works.ts を編集して差し替えてください。",
     body: ["ここに作品の説明を書きます。"],
     tech: ["Blender"],
+  },
+  {
+    slug: "sample-music",
+    title: "（サンプル）オリジナル曲",
+    category: "Music",
+    year: "2026",
+    summary: "サンプルの作品です。youtubeId を入れると個別ページで再生できます。",
+    body: ["ここに曲の説明を書きます。"],
+    tech: ["Synthesizer V Studio 2"],
+  },
+  {
+    slug: "sample-movie",
+    title: "（サンプル）動画作品",
+    category: "Movie",
+    year: "2026",
+    summary: "サンプルの作品です。youtubeId を入れると個別ページで再生できます。",
+    body: ["ここに動画の説明を書きます。"],
+    tech: ["YMM4", "AviUtl"],
   },
 ];
 

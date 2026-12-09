@@ -2,55 +2,33 @@
 
 /* サイト全体の配色。ここを変えると全ページの色が変わります */
 @theme {
-  --color-cream: #fff8ef;
-  --color-paper: #ffffff;
-  --color-ink: #3b3550;
-  --color-ink-soft: #7a7390;
-  --color-pink: #ff7aa2;
-  --color-pink-soft: #ffe1ea;
-  --color-aqua: #2bb7c9;
-  --color-aqua-soft: #d8f5f8;
-  --color-sun: #ffc94d;
-  --color-sun-soft: #fff1c9;
-  --color-sun-deep: #c98a00; /* 白背景の上の黄色文字用 */
-  --color-lilac: #9d83f5;
-  --color-lilac-soft: #ece6ff;
+  --color-canvas: #0a0d12; /* 背景 */
+  --color-panel: #111620; /* カード */
+  --color-line: #1e2633; /* 枠線 */
+  --color-fg: #e6e9ef; /* 本文 */
+  --color-muted: #8b93a3; /* 補足 */
+  --color-accent: #22d3ee; /* 差し色 */
 }
 
 /* next/font の変数を参照するフォントは inline で定義する */
 @theme inline {
-  --font-sans: var(--font-maru), "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-geist-sans), "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "Yu Gothic UI", monospace;
 }
 
 body {
-  background-color: var(--color-cream);
-  /* 水玉の背景パターン */
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    color-mix(in oklab, var(--color-pink) 22%, transparent) 1.5px,
-    transparent 0
-  );
-  background-size: 22px 22px;
-  color: var(--color-ink);
+  background-color: var(--color-canvas);
+  color: var(--color-fg);
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
+/* うっすらした方眼の背景（メインビジュアル用） */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-line) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 70%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-float {
-    animation: none;
-  }
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 35%, transparent);
 }

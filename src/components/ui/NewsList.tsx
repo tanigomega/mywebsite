@@ -1,31 +1,26 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { News } from "@/data/news";
-import { newsCategoryColor } from "./colors";
 
 export default function NewsList({ items }: { items: News[] }) {
   return (
-    <ul className="divide-y-2 divide-dashed divide-pink-soft">
+    <ul className="border-t border-line">
       {items.map((n) => (
-        <li key={n.id}>
+        <li key={n.id} className="border-b border-line">
           <Link
             href={`/news/${n.id}`}
-            className="group flex flex-col gap-1 px-2 py-4 transition-colors hover:bg-pink-soft/40 sm:flex-row sm:items-center sm:gap-4"
+            className="group grid gap-1 py-5 sm:grid-cols-[110px_80px_1fr_auto] sm:items-center sm:gap-6"
           >
-            <div className="flex items-center gap-3">
-              <time dateTime={n.date} className="font-mono text-sm text-ink-soft">
-                {n.date.replaceAll("-", ".")}
-              </time>
-              <span
-                className={`w-16 rounded-full ${newsCategoryColor[n.category]} py-0.5 text-center text-[11px] font-bold text-white`}
-              >
-                {n.category}
-              </span>
-            </div>
-            <span className="flex-1 font-bold group-hover:text-pink">{n.title}</span>
-            <ChevronRight
+            <time dateTime={n.date} className="font-mono text-xs text-muted">
+              {n.date.replaceAll("-", ".")}
+            </time>
+            <span className="font-mono text-[11px] tracking-widest text-accent">
+              {n.category}
+            </span>
+            <span className="transition-colors group-hover:text-accent">{n.title}</span>
+            <ArrowUpRight
               aria-hidden
-              className="hidden h-5 w-5 text-pink transition-transform group-hover:translate-x-1 sm:block"
+              className="hidden h-4 w-4 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent sm:block"
             />
           </Link>
         </li>
