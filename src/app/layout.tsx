@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/layouts/Header";
+import { siteName } from "@/data/site";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -9,10 +14,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "keity's homepage",
-  description: "Personal Website",
+  title: {
+    default: siteName,
+    template: `%s | ${siteName}`,
+  },
+  description: "Keity（tanigomega）の個人サイト",
 };
 
+// TOPはサイドバー、子ページはヘッダー付きなので、ここでは共通部分だけ
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -20,11 +29,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body className={`${geistMono.variable} bg-[#0a0d12] text-gray-100 min-h-screen flex flex-col antialiased`}>
-        <Header />
-        <main className="flex-grow">
-          {children}
-        </main>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} min-h-screen font-sans antialiased`}
+      >
+        {children}
       </body>
     </html>
   );

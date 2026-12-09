@@ -1,35 +1,92 @@
-import Link from 'next/link';
+"use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { navIndex, navItems, profile } from "@/data/site";
+import Avatar from "@/components/ui/Avatar";
+
+// 子ページのヘッダー：左にアイコンと名前、PCは横並びメニュー、スマホは≡
 export default function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
   return (
-    <header className="w-full bg-[#0a0d12] border-b border-gray-800 text-white sticky top-0 z-50">
-      <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-        
-        {/* 屋号（ロゴ） */}
-        <Link 
-          href="/" 
-          className="font-mono text-xl font-bold tracking-wider hover:opacity-80 transition-opacity"
+    <header className="sticky top-0 z-50 border-b border-line bg-canvas/80 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <Link
+          href="/"
+          onClick={() => setOpen(false)}
+          className="group flex items-center gap-3"
         >
-          Keity's homepage
+          <Avatar size={34} />
+          <span className="text-lg font-semibold tracking-tight transition-colors group-hover:text-accent">
+            {profile.name}
+          </span>
         </Link>
 
-        {/* ナビゲーションリンク */}
-        <nav className="flex items-center gap-8 font-mono text-sm">
-          <Link 
-            href="/about" 
-            className="text-gray-400 hover:text-cyan-400 transition-colors"
-          >
-            about
-          </Link>
-          <Link 
-            href="/works" 
-            className="text-gray-400 hover:text-cyan-400 transition-colors"
-          >
-            works
-          </Link>
+        {/* PC用ナビ */}
+        <nav className="hidden md:block" aria-label="メインメニュー">
+          <ul className="flex items-center gap-7 font-mono text-[13px]">
+            {navItems.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative py-5 transition-colors ${
+                      active ? "text-accent" : "text-muted hover:text-fg"
+                    }`}
+                  >
+                    {item.label.toLowerCase()}
+                    {active && (
+                      <span aria-hidden className="absolute inset-x-0 -bottom-px h-px bg-accent" />
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
 
+        {/* スマホ用メニューボタン */}
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "メニューを閉じる" : "メニューを開く"}
+          className="-mr-2 p-2 text-fg md:hidden"
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
+
+      {open && (
+        <nav id="mobile-menu" className="border-t border-line bg-canvas md:hidden">
+          <ul className="mx-auto max-w-6xl px-6 py-2">
+            {navItems.map((item) => (
+              <li key={item.href} className="border-b border-line last:border-0">
+                <Link
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={`flex items-baseline gap-4 py-4 ${
+                    isActive(item.href) ? "text-accent" : "text-fg"
+                  }`}
+                >
+                  <span className="font-mono text-xs text-muted">{navIndex(item.href)}</span>
+                  <span className="text-lg font-semibold">{item.label}</span>
+                  <span className="ml-auto text-xs text-muted">{item.sub}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
