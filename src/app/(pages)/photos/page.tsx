@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import PhotoGallery from "@/components/ui/PhotoGallery";
-import { photos } from "@/data/photos";
+import { photos as codePhotos } from "@/data/photos";
 import { getNav } from "@/data/site";
+import { listUploadedPhotos } from "@/lib/photo-store";
 
 export const metadata: Metadata = { title: "Photos" };
 
-export default function PhotosPage() {
+export default async function PhotosPage() {
+  // photos.ts に書いた写真 ＋ 管理画面からアップロードした写真
+  const uploaded = await listUploadedPhotos();
+  const photos = [
+    ...codePhotos,
+    ...uploaded.map(({ src, title, date, place }) => ({ src, title, date, place })),
+  ];
+
   return (
     <div className="mx-auto max-w-6xl px-6">
       <PageHeader {...getNav("/photos")} />

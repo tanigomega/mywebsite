@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { navIndex, navItems, profile } from "@/data/site";
+import { navItems, profile } from "@/data/site";
 import { news } from "@/data/news";
-import { visibleLinks } from "@/data/links";
 import Avatar from "@/components/ui/Avatar";
 import NewsList from "@/components/ui/NewsList";
 
@@ -29,7 +28,6 @@ export default function Home() {
                   href={item.href}
                   className="group flex items-baseline gap-3 border-b border-line py-3"
                 >
-                  <span className="font-mono text-[11px] text-muted">{navIndex(item.href)}</span>
                   <span className="font-semibold transition-colors group-hover:text-accent">
                     {item.label}
                   </span>
@@ -43,26 +41,15 @@ export default function Home() {
           </ul>
         </nav>
 
-        <div className="mt-10 lg:mt-auto">
-          {visibleLinks.length > 0 && (
-            <ul className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs">
-              {visibleLinks.map((l) => (
-                <li key={l.name}>
-                  <a
-                    href={l.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted hover:text-accent"
-                  >
-                    {l.name} ↗
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-          <p className="mt-4 hidden font-mono text-[11px] text-muted lg:block">
-            © {new Date().getFullYear()} keity
-          </p>
+        {/* PCではサイドバーの一番下。スマホではページの一番下に別で出す */}
+        <div className="mt-auto hidden lg:block">
+          <Link
+            href="/admin"
+            className="inline-block rounded border border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+          >
+            admin
+          </Link>
+          <p className="mt-4 font-mono text-[11px] text-muted">© {new Date().getFullYear()} keity</p>
         </div>
       </aside>
 
@@ -102,9 +89,15 @@ export default function Home() {
             </Link>
           </div>
           <NewsList items={news.slice(0, 5)} />
-          <p className="mt-16 font-mono text-[11px] text-muted lg:hidden">
-            © {new Date().getFullYear()} keity
-          </p>
+          <div className="mt-16 lg:hidden">
+            <Link
+              href="/admin"
+              className="inline-block rounded border border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+            >
+              admin
+            </Link>
+            <p className="mt-4 font-mono text-[11px] text-muted">© {new Date().getFullYear()} keity</p>
+          </div>
         </section>
       </main>
     </div>
