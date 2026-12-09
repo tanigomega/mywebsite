@@ -11,7 +11,7 @@ export const photos: Photo[] = [
   {
     src: "/images/shimanto.jpg",
     title: "桂浜",
-    date: "2026-01-12",
+    date: "2025-08-31",
     place: "高知県",
   },
 ];
