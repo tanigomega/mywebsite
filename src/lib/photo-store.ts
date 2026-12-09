@@ -1,5 +1,6 @@
 // 管理画面からアップロードした写真の保存（ローカル保存版）。
-// 画像は public/uploads/、写真の情報は data/uploaded-photos.json に保存します。
+// 画像は public/uploads/、写真の情報は data/uploaded-photos.json、
+// トップに出す写真の選択は data/hero-photos.json に保存します。
 // どちらも .gitignore 済みなので GitHub には上がりません。
 // 公開するときは、この中身を Vercel Blob などの保存先に差し替えます（呼び出し側は変えなくてよい）。
 // サーバーでだけ使います。
@@ -8,12 +9,14 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import type { Photo } from "@/data/photos";
+import { photos as codePhotos, type Photo } from "@/data/photos";
+import { profile } from "@/data/site";
 
 export type UploadedPhoto = Photo & { id: string; createdAt: string };
 
 const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
 const MANIFEST = path.join(process.cwd(), "data", "uploaded-photos.json");
+const HERO_MANIFEST = path.join(process.cwd(), "data", "hero-photos.json"); // トップに出す写真の src の一覧
 
 export const MAX_UPLOAD_BYTES = 20 * 1024 * 1024; // 20MB
 const MAX_EDGE = 2400; // 長い辺をこのサイズまで縮める
@@ -26,9 +29,60 @@ export async function listUploadedPhotos(): Promise<UploadedPhoto[]> {
   }
 }
 
-async function saveManifest(list: UploadedPhoto[]) {
-  await mkdir(path.dirname(MANIFEST), { recursive: true });
-  await writeFile(MANIFEST, JSON.stringify(list, null, 2) + "\n", "utf-8");
+async function writeJson(file: string, data: unknown) {
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, JSON.stringify(data, null, 2) + "\n", "utf-8");
+}
+
+const saveManifest = (list: UploadedPhoto[]) => writeJson(MANIFEST, list);
+
+// photos.ts に書いた写真 ＋ 管理画面からアップロードした写真
+export async function listAllPhotos(): Promise<Photo[]> {
+  const uploaded = await listUploadedPhotos();
+  return [
+    ...codePhotos,
+    ...uploaded.map(({ src, title, date, place }) => ({ src, title, date, place })),
+  ];
+}
+
+// ---- トップの写真 ----
+
+// トップに出すと選んだ写真の src
+export async function listHeroSrcs(): Promise<string[]> {
+  try {
+    return JSON.parse(await readFile(HERO_MANIFEST, "utf-8")) as string[];
+  } catch {
+    return []; // まだ選んでいない
+  }
+}
+
+// トップに出す写真。右下の枠に出す詳細（タイトル・場所・撮影日）もいっしょに渡す
+export type HeroPhoto = { src: string; alt: string; title?: string; place?: string; date?: string };
+
+const toHero = (p: Photo): HeroPhoto => ({
+  src: p.src,
+  alt: p.place ? `${p.title}（${p.place}）` : p.title,
+  title: p.title,
+  place: p.place,
+  date: p.date,
+});
+
+// 写真一覧の並び順。1枚も選んでいなければ site.ts の写真を出す
+export async function getHeroPhotos(): Promise<HeroPhoto[]> {
+  const selected = new Set(await listHeroSrcs());
+  const all = await listAllPhotos();
+  const heroes = all.filter((p) => selected.has(p.src)).map(toHero);
+  if (heroes.length > 0) return heroes;
+  // site.ts の写真が写真一覧にあれば、その詳細を使う
+  const fallback = all.find((p) => p.src === profile.heroImage);
+  return [fallback ? toHero(fallback) : { src: profile.heroImage, alt: profile.heroAlt }];
+}
+
+export async function setHero(src: string, on: boolean) {
+  // 実在する写真の src だけを受け付ける
+  if (!(await listAllPhotos()).some((p) => p.src === src)) return;
+  const rest = (await listHeroSrcs()).filter((s) => s !== src);
+  await writeJson(HERO_MANIFEST, on ? [...rest, src] : rest);
 }
 
 // 写真に記録されている撮影日（EXIF の "2025:08:31 18:08:42"）を "2025-08-31" にする
@@ -88,4 +142,9 @@ export async function deletePhoto(id: string) {
   // id は自分で作った UUID だけを受け付けるので、ほかの場所のファイルは消せない
   await rm(path.join(UPLOAD_DIR, `${target.id}.jpg`), { force: true });
   await saveManifest(list.filter((p) => p.id !== id));
+  // トップの写真に選ばれていたら外す
+  const heroSrcs = await listHeroSrcs();
+  if (heroSrcs.includes(target.src)) {
+    await writeJson(HERO_MANIFEST, heroSrcs.filter((s) => s !== target.src));
+  }
 }

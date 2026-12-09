@@ -8,17 +8,37 @@
   --color-fg: #e6e9ef; /* 本文 */
   --color-muted: #8b93a3; /* 補足 */
   --color-accent: #22d3ee; /* 差し色 */
+
+  /* TOPの写真の詳細を、写真の切り替えに合わせてふわっと出す */
+  --animate-fade-in: fade-in 1.5s ease-in-out;
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
 
 /* next/font の変数を参照するフォントは inline で定義する */
 @theme inline {
-  --font-sans: var(--font-geist-sans), "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "Yu Gothic UI", monospace;
+  /* 英字は Plus Jakarta Sans（等幅は DM Mono）、日本語は Zen Kaku Gothic New。
+     読み込めないときはパソコンの日本語フォント */
+  --font-sans: var(--font-jakarta), var(--font-zen-kaku), "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, var(--font-zen-kaku), "Yu Gothic UI", monospace;
 }
 
 body {
   background-color: var(--color-canvas);
   color: var(--color-fg);
+}
+
+/* TOPページ：写真は画面に固定しているので、端で引っぱったときに
+   ページだけがバネのように動いてサイドバーがずれないようにする */
+html:has([data-page="top"]),
+html:has([data-page="top"]) body {
+  overscroll-behavior: none;
 }
 
 /* うっすらした方眼の背景（メインビジュアル用） */

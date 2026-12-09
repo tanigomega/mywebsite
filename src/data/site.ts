@@ -7,6 +7,7 @@ export const profile = {
   sub: "tanigomega",
   // アイコンとTOPの写真。public/images/ に画像を置いて、ここのパスを書き換えてください
   icon: "/images/icon-torii.jpg", // kikonai.jpg の鳥居部分を正方形に切り抜いたもの
+  // TOPの写真は管理画面で選べます。1枚も選んでいないときはこの写真を出します
   heroImage: "/images/shimanto.jpg",
   heroAlt: "桂浜の風景",
 };
@@ -26,9 +27,6 @@ export const navItems: NavItem[] = [
   { href: "/links", label: "Links", sub: "リンク" },
 ];
 
-// メニューには出さないが見出しに使うページ
-const otherPages: NavItem[] = [{ href: "/news", label: "News", sub: "お知らせ" }];
-
 export const getNav = (href: string): NavItem =>
-  [...navItems, ...otherPages].find((n) => n.href === href) ?? { href, label: "", sub: "" };
+  navItems.find((n) => n.href === href) ?? { href, label: "", sub: "" };
 

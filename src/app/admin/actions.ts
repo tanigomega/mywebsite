@@ -16,7 +16,7 @@ import {
   isLoggedIn,
   recordFailure,
 } from "@/lib/auth";
-import { deletePhoto, savePhoto, UploadError } from "@/lib/photo-store";
+import { deletePhoto, savePhoto, setHero, UploadError } from "@/lib/photo-store";
 
 export type FormState = { error?: string; message?: string } | undefined;
 
@@ -71,6 +71,7 @@ export async function uploadPhoto(_prev: FormState, formData: FormData): Promise
 
   try {
     const photo = await savePhoto(file, { title, date, place });
+    revalidatePath("/"); // TOPの Pickup に最新の写真が出る
     revalidatePath("/photos");
     revalidatePath("/admin");
     return { message: `「${photo.title}」を追加しました（${photo.date}）` };
@@ -87,6 +88,17 @@ export async function removePhoto(formData: FormData) {
   // randomUUID で作った id の形だけ受け付ける
   if (!/^[0-9a-f-]{36}$/.test(id)) return;
   await deletePhoto(id);
+  revalidatePath("/");
   revalidatePath("/photos");
+  revalidatePath("/admin");
+}
+
+// トップに出す写真の ON / OFF
+export async function toggleHero(formData: FormData) {
+  if (!(await isLoggedIn())) redirect("/admin/login");
+  const src = String(formData.get("src") ?? "");
+  const on = formData.get("on") === "1";
+  await setHero(src, on); // 実在する写真かどうかは setHero の中で確かめる
+  revalidatePath("/");
   revalidatePath("/admin");
 }

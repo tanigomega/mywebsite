@@ -44,3 +44,4 @@ next-env.d.ts
 # 管理画面からアップロードした写真（ローカル保存版）
 /public/uploads/
 /data/uploaded-photos.json
+/data/hero-photos.json

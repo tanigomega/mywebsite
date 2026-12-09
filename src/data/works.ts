@@ -1,4 +1,5 @@
 // 作品一覧（音楽・映像もここにまとめます）。slug は URL（/works/[slug]）になります。
+// 新しいものを上に追加してください。
 
 export const workCategories = ["Web", "Game", "3DCG", "Music", "Movie"] as const;
 export type WorkCategory = (typeof workCategories)[number];

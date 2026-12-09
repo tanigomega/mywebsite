@@ -9,7 +9,7 @@ const profile = [
   { label: "大学", value: "電気通信大学" },
   { label: "所属", value: "情報理工学域 I類（情報系）" },
   { label: "資格", value: "国内旅行業務取扱管理者" },
-  { label: "関心", value: "Webフロントエンド開発 / アルゴリズム / UI設計" },
+  { label: "趣味", value: "旅行,推し活,ボカロ曲聴く" },
 ];
 
 // スキル一覧
@@ -21,12 +21,12 @@ const skillCategories = [
   {
     category: "Creativity",
     skills: [
-      "AviUtl",
+      "AviUtl2",
       "YMM4",
       "Unity",
       "Blender",
       "MotionBuilder",
-      "Daslight",
+      "Daslight5",
       "Synthesizer V Studio 2",
     ],
   },
