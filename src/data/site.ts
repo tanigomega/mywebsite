@@ -32,8 +32,3 @@ const otherPages: NavItem[] = [{ href: "/news", label: "News", sub: "お知ら�
 export const getNav = (href: string): NavItem =>
   [...navItems, ...otherPages].find((n) => n.href === href) ?? { href, label: "", sub: "" };
 
-// メニュー内の通し番号（"01" など）。メニューにないページは空文字
-export const navIndex = (href: string) => {
-  const i = navItems.findIndex((n) => n.href === href);
-  return i < 0 ? "" : String(i + 1).padStart(2, "0");
-};

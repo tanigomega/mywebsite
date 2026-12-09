@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { navIndex, navItems, profile } from "@/data/site";
+import { navItems, profile } from "@/data/site";
 import Avatar from "@/components/ui/Avatar";
 
 // 子ページのヘッダー：左にアイコンと名前、PCは横並びメニュー、スマホは≡
@@ -50,6 +50,20 @@ export default function Header() {
                 </li>
               );
             })}
+            {/* 管理画面だけは枠付きのボタンにして、ほかのページと区別する */}
+            <li>
+              <Link
+                href="/admin"
+                aria-current={isActive("/admin") ? "page" : undefined}
+                className={`rounded border px-3 py-1.5 transition-colors ${
+                  isActive("/admin")
+                    ? "border-accent text-accent"
+                    : "border-line text-muted hover:border-accent hover:text-accent"
+                }`}
+              >
+                admin
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -78,13 +92,25 @@ export default function Header() {
                     isActive(item.href) ? "text-accent" : "text-fg"
                   }`}
                 >
-                  <span className="font-mono text-xs text-muted">{navIndex(item.href)}</span>
                   <span className="text-lg font-semibold">{item.label}</span>
                   <span className="ml-auto text-xs text-muted">{item.sub}</span>
                 </Link>
               </li>
             ))}
           </ul>
+          <div className="mx-auto max-w-6xl px-6 pb-5 pt-1">
+            <Link
+              href="/admin"
+              onClick={() => setOpen(false)}
+              className={`block rounded border py-2.5 text-center font-mono text-sm transition-colors ${
+                isActive("/admin")
+                  ? "border-accent text-accent"
+                  : "border-line text-muted hover:border-accent hover:text-accent"
+              }`}
+            >
+              admin
+            </Link>
+          </div>
         </nav>
       )}
     </header>
