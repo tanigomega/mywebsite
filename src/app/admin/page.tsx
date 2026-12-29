@@ -23,7 +23,7 @@ export default async function AdminPage() {
         <div>
           <p className="font-mono text-xs tracking-widest text-accent">管理画面</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">
-            Photos<span className="text-accent">.</span>
+            Photos
           </h1>
         </div>
         <form action={logout}>

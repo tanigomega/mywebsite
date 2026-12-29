@@ -2,12 +2,12 @@
 
 /* サイト全体の配色。ここを変えると全ページの色が変わります */
 @theme {
-  --color-canvas: #0a0d12; /* 背景 */
-  --color-panel: #111620; /* カード */
-  --color-line: #1e2633; /* 枠線 */
-  --color-fg: #e6e9ef; /* 本文 */
-  --color-muted: #8b93a3; /* 補足 */
-  --color-accent: #22d3ee; /* 差し色 */
+  --color-canvas: #ffffff; /* 背景 */
+  --color-panel: #f3f5f7; /* カード */
+  --color-line: #dde1e7; /* 枠線 */
+  --color-fg: #171b22; /* 本文 */
+  --color-muted: #5a6372; /* 補足 */
+  --color-accent: #0b6b84; /* 差し色 */
 
   /* TOPの写真の詳細を、写真の切り替えに合わせてふわっと出す */
   --animate-fade-in: fade-in 1.5s ease-in-out;
@@ -23,15 +23,16 @@
 
 /* next/font の変数を参照するフォントは inline で定義する */
 @theme inline {
-  /* 英字は Plus Jakarta Sans（等幅は DM Mono）、日本語は Zen Kaku Gothic New。
+  /* 英字は Plus Jakarta Sans（等幅は DM Mono）、日本語は Noto Sans JP。
      読み込めないときはパソコンの日本語フォント */
-  --font-sans: var(--font-jakarta), var(--font-zen-kaku), "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
-  --font-mono: var(--font-dm-mono), ui-monospace, var(--font-zen-kaku), "Yu Gothic UI", monospace;
+  --font-sans: var(--font-jakarta), var(--font-noto-jp), "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, var(--font-noto-jp), "Yu Gothic UI", monospace;
 }
 
 body {
   background-color: var(--color-canvas);
   color: var(--color-fg);
+  word-spacing: 0.08em; /* 英字フォントの空白が狭いので少し広げる */
 }
 
 /* TOPページ：写真は画面に固定しているので、端で引っぱったときに
@@ -41,12 +42,106 @@ html:has([data-page="top"]) body {
   overscroll-behavior: none;
 }
 
+/* 子ページ：背景に写真があるので、線・面・補足の文字を写真の上でも見える色にする */
+[data-page="sub"] {
+  --color-line: rgb(23 27 34 / 0.16);
+  --color-panel: rgb(255 255 255 / 0.6);
+  --color-muted: #4d5563;
+}
+
+/* 写真の拡大表示：写真が見やすいように、ここだけ黒い背景に明るい文字 */
+[data-photo-viewer] {
+  --color-fg: #e6e9ef;
+  --color-muted: #a9b1c0;
+  --color-accent: #22d3ee;
+}
+
 /* うっすらした方眼の背景（メインビジュアル用） */
 .bg-grid {
   background-image:
     linear-gradient(to right, color-mix(in oklab, var(--color-line) 70%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 70%, transparent) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* ブログ記事の本文（Markdown） */
+@layer components {
+  .markdown {
+    line-height: 2;
+    overflow-wrap: anywhere;
+  }
+  .markdown > * + * {
+    margin-top: 1.5rem;
+  }
+  .markdown :is(h1, h2, h3, h4) {
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .markdown :is(h1, h2) {
+    margin-top: 3.5rem;
+    font-size: 1.5rem;
+  }
+  .markdown :is(h3, h4) {
+    margin-top: 2.5rem;
+    font-size: 1.125rem;
+  }
+  .markdown > :first-child {
+    margin-top: 0;
+  }
+  .markdown a {
+    border-bottom: 1px solid var(--color-muted);
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .markdown a:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .markdown :is(ul, ol) {
+    padding-left: 1.5rem;
+  }
+  .markdown ul {
+    list-style: disc;
+  }
+  .markdown ol {
+    list-style: decimal;
+  }
+  .markdown li::marker {
+    color: var(--color-muted);
+  }
+  .markdown blockquote {
+    border-left: 1px solid var(--color-muted);
+    padding-left: 1.25rem;
+    color: var(--color-muted);
+  }
+  .markdown code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background: var(--color-panel);
+    padding: 0.15em 0.4em;
+  }
+  .markdown pre {
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    padding: 1rem 1.25rem;
+    line-height: 1.7;
+    overflow-wrap: normal;
+  }
+  .markdown pre code {
+    background: none;
+    padding: 0;
+  }
+  .markdown hr {
+    border-color: var(--color-line);
+  }
+  .markdown table {
+    display: block;
+    overflow-x: auto;
+  }
+  .markdown :is(th, td) {
+    border: 1px solid var(--color-line);
+    padding: 0.4rem 0.9rem;
+    text-align: left;
+  }
 }
 
 ::selection {

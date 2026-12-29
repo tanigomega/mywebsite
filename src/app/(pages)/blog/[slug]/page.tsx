@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import BackLink from "@/components/ui/BackLink";
-import { getPost, posts } from "@/data/blog";
+import Markdown from "@/components/ui/Markdown";
+import { getPost, getPosts } from "@/lib/posts";
 
-export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getPosts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  return { title: getPost(slug)?.title ?? "Blog" };
+  return { title: (await getPost(slug))?.title ?? "Blog" };
 }
 
 export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
   const { slug } = await props.params;
-  const post = getPost(slug);
+  const post = await getPost(slug);
   if (!post) notFound();
+  if (post.externalUrl) redirect(post.externalUrl); // note の記事は note で読んでもらう
 
   return (
     <div className="mx-auto max-w-3xl px-6">
@@ -38,10 +40,8 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
             {post.title}
           </h1>
         </header>
-        <div className="mt-10 space-y-5 leading-loose text-fg/90">
-          {post.body.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
+        <div className="mt-10">
+          <Markdown>{post.content}</Markdown>
         </div>
       </article>
     </div>

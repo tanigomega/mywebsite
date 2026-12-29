@@ -13,7 +13,7 @@ export default function DeleteButton({ id, title }: { id: string; title: string 
       <input type="hidden" name="id" value={id} />
       <button
         type="submit"
-        className="rounded border border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-red-400 hover:text-red-400"
+        className="rounded border border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-red-700 hover:text-red-700"
       >
         delete
       </button>

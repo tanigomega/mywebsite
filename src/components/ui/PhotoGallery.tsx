@@ -44,7 +44,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
   return (
     <>
       {groups.length > 1 && (
-        <div className="mb-4 flex justify-end">
+        <div className="flex justify-end pt-4">
           <button
             type="button"
             onClick={toggleAll}
@@ -55,7 +55,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
         </div>
       )}
 
-      <div className="border-t border-line">
+      <div>
         {groups.map((g) => {
           const open = openMonths.has(g.key);
           const panelId = `photos-${g.key}`;
@@ -108,7 +108,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
                             sizes="(min-width: 1024px) 280px, (min-width: 640px) 33vw, 50vw"
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                           />
-                          <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-2 pt-6 text-left text-xs font-semibold opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                          <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-2 pt-6 text-left text-xs font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                             {p.title}
                           </span>
                         </button>
@@ -174,9 +174,10 @@ function Lightbox({
   return (
     <div
       role="dialog"
+      data-photo-viewer
       aria-modal="true"
       aria-label={photo.title}
-      className="fixed inset-0 z-[100] flex flex-col bg-black/90 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex flex-col bg-black/90 text-fg backdrop-blur-sm"
       onClick={onClose}
     >
       <div className="flex items-center justify-between px-5 py-4 font-mono text-xs text-muted">
