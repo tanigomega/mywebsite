@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
-import WorksGrid from "@/components/ui/WorksGrid";
+import WorksList from "@/components/ui/WorksList";
 import { works } from "@/data/works";
 import { getNav } from "@/data/site";
 
@@ -11,7 +11,7 @@ export default function WorksPage() {
     <div className="mx-auto max-w-6xl px-6">
       <PageHeader {...getNav("/works")} />
       <div className="mt-10">
-        <WorksGrid works={works} />
+        <WorksList works={works} />
       </div>
     </div>
   );

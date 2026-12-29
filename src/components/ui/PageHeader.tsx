@@ -9,7 +9,6 @@ export default function PageHeader({ label, sub }: NavItem) {
       </p>
       <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">
         {label}
-        <span className="text-accent">.</span>
       </h1>
     </header>
   );

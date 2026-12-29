@@ -23,7 +23,7 @@ export const navItems: NavItem[] = [
   { href: "/about", label: "About", sub: "プロフィール" },
   { href: "/works", label: "Works", sub: "制作物" },
   { href: "/photos", label: "Photos", sub: "写真" },
-  { href: "/blog", label: "Blog", sub: "ブログ" },
+  { href: "/blog", label: "Blog", sub: "記事" },
 ];
 
 export const getNav = (href: string): NavItem =>

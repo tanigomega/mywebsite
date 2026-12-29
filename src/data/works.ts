@@ -1,27 +1,33 @@
-// 作品一覧（音楽・映像もここにまとめます）。slug は URL（/works/[slug]）になります。
+// 作品一覧（映像などもここにまとめます）。slug は URL の目印（/works#slug）になります。
 // 新しいものを上に追加してください。
 
-export const workCategories = ["Web", "Game", "3DCG", "Music", "Movie"] as const;
-export type WorkCategory = (typeof workCategories)[number];
+// カテゴリ。書いた順にボタンが並び、[ ] のかたまりごとに前に「/」が入ります
+export const workCategoryGroups = [
+  ["Personal", "Circles"],
+  ["Web", "Game", "3DCG", "Movie", "Others"],
+] as const;
+export type WorkCategory = (typeof workCategoryGroups)[number][number];
 
 export type Work = {
   slug: string;
   title: string;
-  category: WorkCategory;
+  categories: WorkCategory[]; // いくつでも付けられます。例: ["Circles", "Game"]
   year: string;
-  summary: string; // 一覧に出る短い説明
-  body: string[]; // 個別ページの本文（段落ごと）
+  summary: string; // トップの Pickup に出る短い説明
+  body: string[]; // 開いたときに出る説明（段落ごと）
   tech: string[];
   url?: string; // 公開先やリポジトリ
-  youtubeId?: string; // 例: https://www.youtube.com/watch?v=XXXX の XXXX。入れると個別ページで再生できます
-  updates?: { date: string; title: string }[]; // 更新履歴。新しいものを上に追加。入れると個別ページの下に出ます
+  youtubeId?: string; // 例: https://www.youtube.com/watch?v=XXXX の XXXX。入れると開いた中で再生できます
+  image?: string; // 画像。public/images/works/ に置いて "/images/works/〇〇.jpg" と書く（youtubeId があるときは動画を優先）
+  blog?: string; // 制作の話を書いたブログ記事の slug。入れると記事へのリンクが出ます
+  updates?: { date: string; title: string }[]; // 更新履歴。新しいものを上に追加。入れると開いた中の下に出ます
 };
 
 export const works: Work[] = [
   {
     slug: "personal-website",
     title: "Personal Website",
-    category: "Web",
+    categories: ["Personal", "Web"],
     year: "2026",
     summary: "Next.js と Tailwind CSS で作った個人サイト。このサイトです。",
     body: [
@@ -32,42 +38,6 @@ export const works: Work[] = [
     updates: [
       { date: "2026.12", title: "Homepage Ver.1.0.0 公開" },
     ],
-  },
-  {
-    slug: "sample-unity-game",
-    title: "（サンプル）Unity ゲーム",
-    category: "Game",
-    year: "2026",
-    summary: "サンプルの作品です。src/data/works.ts を編集して差し替えてください。",
-    body: ["ここに作品の説明を書きます。"],
-    tech: ["Unity", "C#"],
-  },
-  {
-    slug: "sample-blender",
-    title: "（サンプル）3DCG 作品",
-    category: "3DCG",
-    year: "2025",
-    summary: "サンプルの作品です。src/data/works.ts を編集して差し替えてください。",
-    body: ["ここに作品の説明を書きます。"],
-    tech: ["Blender"],
-  },
-  {
-    slug: "sample-music",
-    title: "（サンプル）オリジナル曲",
-    category: "Music",
-    year: "2026",
-    summary: "サンプルの作品です。youtubeId を入れると個別ページで再生できます。",
-    body: ["ここに曲の説明を書きます。"],
-    tech: ["Synthesizer V Studio 2"],
-  },
-  {
-    slug: "sample-movie",
-    title: "（サンプル）動画作品",
-    category: "Movie",
-    year: "2026",
-    summary: "サンプルの作品です。youtubeId を入れると個別ページで再生できます。",
-    body: ["ここに動画の説明を書きます。"],
-    tech: ["YMM4", "AviUtl"],
   },
 ];
 

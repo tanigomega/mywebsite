@@ -2,9 +2,10 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { navItems, profile } from "@/data/site";
 import { works } from "@/data/works";
-import { posts } from "@/data/blog";
 import { getHeroPhotos, listAllPhotos } from "@/lib/photo-store";
+import { getPosts } from "@/lib/posts";
 import Avatar from "@/components/ui/Avatar";
+import ContactLink from "@/components/ui/ContactLink";
 import { HeroCaption, HeroProvider, HeroSlideshow } from "@/components/ui/HeroSlideshow";
 import PickupList, { type PickupItem } from "@/components/ui/PickupList";
 
@@ -21,15 +22,21 @@ async function getPickup(): Promise<PickupItem[]> {
   if (work) {
     items.push({
       kind: "WORKS",
-      href: `/works/${work.slug}`,
+      href: `/works#${work.slug}`,
       title: work.title,
-      meta: `${work.category} / ${work.year}`,
+      meta: `${work.categories.join(" / ")} · ${work.year}`,
       summary: work.summary,
     });
   }
-  const post = pickRandom(posts);
+  const post = pickRandom(await getPosts());
   if (post) {
-    items.push({ kind: "BLOG", href: `/blog/${post.slug}`, title: post.title, meta: dot(post.date) });
+    items.push({
+      kind: "BLOG",
+      href: post.externalUrl ?? `/blog/${post.slug}`,
+      title: post.title,
+      meta: dot(post.date),
+      image: post.image,
+    });
   }
   const photo = pickRandom(await listAllPhotos());
   if (photo) {
@@ -56,16 +63,16 @@ export default async function Home() {
     <div data-page="top" className="relative">
       {/* 写真と詳細を同じタイミングで切り替える */}
       <HeroProvider photos={heroPhotos}>
-        {/* 背景の写真（画面に固定）。文字がのる側だけ、なだらかに暗くする */}
+        {/* 背景の写真（画面に固定）。文字がのる側だけ、なだらかに白くする */}
         <div className="fixed inset-0 z-0">
           <HeroSlideshow />
           <div
             aria-hidden
-            className="absolute inset-0 bg-gradient-to-b from-canvas/65 to-transparent to-45% lg:bg-gradient-to-r lg:from-canvas/70 lg:to-transparent lg:to-40%"
+            className="absolute inset-0 bg-gradient-to-b from-canvas/65 to-transparent to-45% lg:bg-gradient-to-r lg:from-canvas/80 lg:to-transparent lg:to-55%"
           />
           <div
             aria-hidden
-            className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-canvas/85 via-canvas/70 to-transparent lg:h-2/5 lg:via-canvas/50"
+            className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-canvas/90 via-canvas/75 to-transparent lg:h-2/5 lg:via-canvas/65"
           />
         </div>
 
@@ -111,8 +118,9 @@ export default async function Home() {
             <PickupList items={pickup} />
           </main>
 
-          <footer className="mt-8 flex items-center justify-between font-mono text-[11px] text-fg/75">
+          <footer className="mt-8 flex items-center justify-between gap-4 font-mono text-[11px] text-fg/75">
             <p>© {new Date().getFullYear()} keity</p>
+            <ContactLink />
             <Link href="/admin" className="transition-colors hover:text-accent">
               admin
             </Link>

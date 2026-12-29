@@ -16,7 +16,11 @@ export default function PickupList({ items }: { items: PickupItem[] }) {
     <ul className="grid gap-x-8 lg:grid-cols-3">
       {items.map((item) => (
         <li key={item.kind} className="border-t border-fg/25">
-          <Link href={item.href} className="group flex items-start gap-4 py-4">
+          <Link
+            href={item.href}
+            {...(item.href.startsWith("https://") && { target: "_blank", rel: "noopener noreferrer" })}
+            className="group flex items-start gap-4 py-4"
+          >
             {item.image && (
               <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded bg-panel">
                 <Image src={item.image} alt="" fill sizes="64px" className="object-cover" />

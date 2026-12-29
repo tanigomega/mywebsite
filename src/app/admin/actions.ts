@@ -88,9 +88,7 @@ export async function removePhoto(formData: FormData) {
   // randomUUID で作った id の形だけ受け付ける
   if (!/^[0-9a-f-]{36}$/.test(id)) return;
   await deletePhoto(id);
-  revalidatePath("/");
-  revalidatePath("/photos");
-  revalidatePath("/admin");
+  revalidatePath("/", "layout"); // トップの写真は子ページの背景にも使うので、全ページ更新する
 }
 
 // トップに出す写真の ON / OFF
@@ -99,6 +97,5 @@ export async function toggleHero(formData: FormData) {
   const src = String(formData.get("src") ?? "");
   const on = formData.get("on") === "1";
   await setHero(src, on); // 実在する写真かどうかは setHero の中で確かめる
-  revalidatePath("/");
-  revalidatePath("/admin");
+  revalidatePath("/", "layout"); // 子ページの背景にも使うので、全ページ更新する
 }
