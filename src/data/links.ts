@@ -1,4 +1,4 @@
-// LINKS ページとフッターに出すリンク。
+// About ページの一番下に出すリンク。
 // url を空にしたものは表示されません。
 
 export type LinkItem = {
@@ -17,15 +17,21 @@ export const links: LinkItem[] = [
   },
   {
     name: "X",
-    handle: "",
-    url: "", // TODO: X のURLを入れる
-    description: "日々のおしらせ",
+    handle: "@tanigomega",
+    url: "https://x.com/tanigomega", // TODO: X のURLを入れる
+    description: "日々のつぶやき",
+  },
+  {
+    name: "note",
+    handle: "@tanigomega",
+    url: "https://note.com/tanigomega", // TODO: note のURLを入れる
+    description: "日々のつぶやき",
   },
   {
     name: "YouTube",
     handle: "",
-    url: "", // TODO: YouTube のURLを入れる
-    description: "音楽・動画作品",
+url: "https://www.youtube.com/@keity_n", // TODO: YouTube のURLを入れる
+    description: "",
   },
 ];
 

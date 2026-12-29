@@ -1,48 +1,48 @@
 import type { Metadata } from "next";
+import { ArrowUpRight, Award } from "lucide-react";
+import Avatar from "@/components/ui/Avatar";
+import BrandIcon from "@/components/ui/BrandIcon";
 import PageHeader from "@/components/ui/PageHeader";
+import SkillIcon from "@/components/ui/SkillIcon";
+import { visibleLinks } from "@/data/links";
 import { getNav } from "@/data/site";
 
 export const metadata: Metadata = { title: "About" };
 
 // プロフィール項目（後から自由に増減・編集可能）
 const profile = [
-  { label: "大学", value: "電気通信大学" },
-  { label: "所属", value: "情報理工学域 I類（情報系）" },
-  { label: "資格", value: "国内旅行業務取扱管理者" },
-  { label: "趣味", value: "旅行,推し活,ボカロ曲聴く" },
+  { label: "所属", value: "電気通信大学情報理工学域 I 類メディア情報学プログラム" },
+  { label: "誕生日", value: "2006年6月13日" },
+  { label: "年齢", value: "20歳" },
+  { label: "趣味", value: "旅行, ゲーム, 推し活" },
 ];
 
 // スキル一覧
 const skillCategories = [
   {
-    category: "Languages",
-    skills: ["TypeScript", "Python", "C", "Ruby", "C#"],
+    category: "開発",
+    skills: ["TypeScript", "Python", "C", "Ruby", "C#", "Unity"],
   },
   {
-    category: "Creativity",
+    category: "創作",
     skills: [
       "AviUtl2",
       "YMM4",
-      "Unity",
       "Blender",
       "MotionBuilder",
       "Daslight5",
       "Synthesizer V Studio 2",
     ],
   },
+  {
+    category: "ツール・環境",
+    skills: ["VS Code", "Git", "GitHub", "LaTeX", "Ubuntu"],
+  },
 ];
 
-// 経歴。organization と description は書きたいときだけ入れてください
-type TimelineItem = {
-  period: string;
-  role: string;
-  organization?: string;
-  description?: string;
-};
-
-const timeline: TimelineItem[] = [
-  { period: "2025 — now", role: "電気通信大学Ⅰ類" },
-  { period: "2022 — 2025", role: "新潟県立長岡高等学校" },
+// 資格。date（取得した年月）は書きたいときだけ入れてください
+const qualifications: { name: string; date?: string }[] = [
+  { name: "国内旅行業務取扱管理者", date: "2025.10" },
 ];
 
 // 左に見出し、右に内容の2カラム
@@ -58,11 +58,16 @@ function Row({ title, children }: { title: string; children: React.ReactNode }) 
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-6xl px-6">
-      <PageHeader {...getNav("/about")} />
+      <PageHeader {...getNav("/about")} label="About me" />
 
       <Row title="PROFILE">
-        <p className="text-3xl font-semibold tracking-tight">Keity</p>
-        <p className="mt-1 font-mono text-sm text-muted">Kenshin Takahashi / tanigomega</p>
+        <div className="flex items-center gap-5">
+          <Avatar size={80} priority />
+          <div>
+            <p className="text-3xl font-semibold tracking-tight">Keity</p>
+            <p className="mt-1 font-mono text-sm text-muted">Kenshin Takahashi / tanigomega</p>
+          </div>
+        </div>
         <dl className="mt-8 border-t border-line text-sm">
           {profile.map((p) => (
             <div
@@ -74,9 +79,6 @@ export default function AboutPage() {
             </div>
           ))}
         </dl>
-        <p className="mt-8 max-w-2xl leading-relaxed text-muted">
-          Webフロントエンド技術や情報工学の探求、および個人プロジェクトの制作・発信を行っています。
-        </p>
       </Row>
 
       <Row title="SKILLS">
@@ -84,12 +86,13 @@ export default function AboutPage() {
           {skillCategories.map((cat) => (
             <div key={cat.category}>
               <h3 className="mb-3 text-sm font-semibold">{cat.category}</h3>
-              <ul className="flex flex-wrap gap-2">
+              <ul className="flex flex-wrap gap-2.5">
                 {cat.skills.map((skill) => (
                   <li
                     key={skill}
-                    className="rounded border border-line bg-panel px-3 py-1.5 font-mono text-xs"
+                    className="flex items-center gap-2.5 rounded border border-line bg-panel px-3.5 py-2 font-mono text-[13px]"
                   >
+                    <SkillIcon name={skill} className="h-5 w-5 shrink-0" />
                     {skill}
                   </li>
                 ))}
@@ -99,23 +102,41 @@ export default function AboutPage() {
         </div>
       </Row>
 
-      <Row title="BACKGROUND">
-        <ol className="space-y-8">
-          {timeline.map((item) => (
-            <li key={item.period} className="grid gap-1 sm:grid-cols-[140px_1fr] sm:gap-6">
-              <span className="font-mono text-xs leading-7 text-muted">{item.period}</span>
-              <div>
-                <h3 className="text-lg font-semibold">{item.role}</h3>
-                {item.organization && (
-                  <p className="mt-0.5 text-sm text-muted">{item.organization}</p>
-                )}
-                {item.description && (
-                  <p className="mt-2 text-sm leading-relaxed text-fg/90">{item.description}</p>
-                )}
-              </div>
+      <Row title="QUALIFICATIONS">
+        <ul className="space-y-4">
+          {qualifications.map((q) => (
+            <li key={q.name} className="flex items-center gap-3">
+              <Award aria-hidden className="h-5 w-5 shrink-0 text-accent" />
+              <span className="font-semibold">{q.name}</span>
+              {q.date && (
+                <span className="shrink-0 font-mono text-xs text-muted">
+                  <span aria-hidden className="mr-3">-</span>
+                  {q.date}
+                </span>
+              )}
             </li>
           ))}
-        </ol>
+        </ul>
+      </Row>
+
+      {/* 中身は src/data/links.ts */}
+      <Row title="LINKS">
+        <ul className="grid border-t border-line sm:grid-cols-2">
+          {visibleLinks.map((l) => (
+            <li key={l.name} className="flex items-center gap-3 border-b border-line py-3">
+              <BrandIcon name={l.name} className="h-5 w-5 shrink-0" />
+              <a
+                href={l.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 border-b border-muted transition-colors hover:border-accent hover:text-accent"
+              >
+                {l.name}
+                <ArrowUpRight aria-hidden strokeWidth={1.5} className="h-4 w-4" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </Row>
     </div>
   );

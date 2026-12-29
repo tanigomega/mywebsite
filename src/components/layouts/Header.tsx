@@ -4,10 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { navItems, profile } from "@/data/site";
-import Avatar from "@/components/ui/Avatar";
+import { navItems, siteName } from "@/data/site";
 
-// 子ページのヘッダー：左にアイコンと名前、PCは横並びメニュー、スマホは≡
+// 子ページのヘッダー：左にサイト名、PCは横並びメニュー、スマホは≡
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -20,12 +19,9 @@ export default function Header() {
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="group flex items-center gap-3"
+          className="text-lg font-semibold [word-spacing:0.1em] transition-colors hover:text-accent"
         >
-          <Avatar size={34} />
-          <span className="text-lg font-semibold tracking-tight transition-colors group-hover:text-accent">
-            {profile.name}
-          </span>
+          {siteName}
         </Link>
 
         {/* PC用ナビ */}

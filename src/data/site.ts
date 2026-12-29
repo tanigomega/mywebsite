@@ -3,7 +3,7 @@
 export const siteName = "Keity's homepage";
 
 export const profile = {
-  name: "keity",
+  name: "Keity",
   sub: "tanigomega",
   // アイコンとTOPの写真。public/images/ に画像を置いて、ここのパスを書き換えてください
   icon: "/images/icon-torii.jpg", // kikonai.jpg の鳥居部分を正方形に切り抜いたもの
@@ -24,7 +24,6 @@ export const navItems: NavItem[] = [
   { href: "/works", label: "Works", sub: "制作物" },
   { href: "/photos", label: "Photos", sub: "写真" },
   { href: "/blog", label: "Blog", sub: "ブログ" },
-  { href: "/links", label: "Links", sub: "リンク" },
 ];
 
 export const getNav = (href: string): NavItem =>

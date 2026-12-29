@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { connection } from "next/server";
-import { ArrowRight } from "lucide-react";
 import { navItems, profile } from "@/data/site";
 import { works } from "@/data/works";
 import { posts } from "@/data/blog";
@@ -46,102 +45,79 @@ async function getPickup(): Promise<PickupItem[]> {
   return items;
 }
 
-// TOPページ：写真を画面全体の背景にして、その上に半透明のパネルを重ねる
-// PC：左にサイドバー（アイコン・名前・メニュー）、右に Pickup
-// スマホ：メニュー → 写真 → Pickup の順に縦に並べる
+// TOPページ：写真を画面いっぱいに見せて、その上に文字を直接のせる
+// PC：左に名前とメニュー、下に Pickup を横並び
+// スマホ：名前とメニュー → 写真 → Pickup の順に縦に並べる
 export default async function Home() {
   // 管理画面で選んだ写真。選んでいなければ site.ts の写真
   const [heroPhotos, pickup] = await Promise.all([getHeroPhotos(), getPickup()]);
 
   return (
-    <div data-page="top" className="lg:grid lg:h-screen lg:grid-cols-[280px_1fr_360px] lg:overflow-hidden">
-      {/* 写真と右下の詳細を同じタイミングで切り替える（画面には何も足さない） */}
+    <div data-page="top" className="relative">
+      {/* 写真と詳細を同じタイミングで切り替える */}
       <HeroProvider photos={heroPhotos}>
-        {/* 背景の写真（画面に固定） */}
+        {/* 背景の写真（画面に固定）。文字がのる側だけ、なだらかに暗くする */}
         <div className="fixed inset-0 z-0">
           <HeroSlideshow />
-          {/* スマホでは下側を暗くして Pickup へつなぐ */}
           <div
             aria-hidden
-            className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/10 to-transparent lg:hidden"
+            className="absolute inset-0 bg-gradient-to-b from-canvas/65 to-transparent to-45% lg:bg-gradient-to-r lg:from-canvas/70 lg:to-transparent lg:to-40%"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-canvas/85 via-canvas/70 to-transparent lg:h-2/5 lg:via-canvas/50"
           />
         </div>
 
-        {/* 左のサイドバー（スマホでは上に表示） */}
-        <aside className="relative z-10 flex flex-col border-b border-line bg-canvas/55 px-6 py-10 backdrop-blur-md lg:h-screen lg:overflow-y-auto lg:overscroll-contain lg:border-b-0 lg:border-r lg:px-10 lg:py-14 lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden">
-          <div className="flex items-center gap-5 lg:flex-col lg:items-start">
-            <Avatar size={104} priority />
-            <div>
-              <h1 className="text-4xl font-semibold tracking-normal lg:text-5xl">
-                {/* About へのリンク。カーソルを載せると、下線が左から伸びる */}
-                <Link
-                  href="/about"
-                  className="relative inline-block after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100"
-                >
+        <div className="relative z-10 flex min-h-svh flex-col px-6 pb-6 pt-10 lg:px-16 lg:pt-14">
+          <header>
+            <div className="flex items-center gap-5 lg:gap-7">
+              <Avatar size={80} priority />
+              <div>
+                <h1 className="text-5xl font-semibold leading-none tracking-tight lg:text-7xl">
                   {profile.name}
-                </Link>
-              </h1>
-              <p className="mt-1 font-mono text-xs text-muted lg:mt-2 lg:text-sm">{profile.sub}</p>
+                </h1>
+                <p className="mt-2 font-mono text-xs text-fg/75 lg:mt-3 lg:text-sm">{profile.sub}</p>
+              </div>
             </div>
-          </div>
 
-          <nav aria-label="メインメニュー" className="mt-10 lg:mt-16">
-            <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-1">
-              {navItems.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    // カーソルを載せると、下の線がシアンで左から伸びる
-                    className="group relative flex items-baseline gap-3 border-b border-line py-3 after:absolute after:-bottom-px after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100"
-                  >
-                    <span className="font-semibold transition-colors group-hover:text-accent">
+            <nav aria-label="メインメニュー" className="mt-8 lg:mt-12">
+              <ul className="flex flex-wrap justify-between gap-x-3 sm:justify-start sm:gap-x-8 lg:flex-col">
+                {navItems.map((item) => (
+                  <li key={item.href}>
+                    {/* カーソルを載せると、日本語の補足が横に出る */}
+                    <Link
+                      href={item.href}
+                      className="group inline-flex items-baseline gap-3 py-1.5 font-semibold transition-colors hover:text-accent focus-visible:text-accent lg:text-2xl"
+                    >
                       {item.label}
-                    </span>
-                    <ArrowRight
-                      aria-hidden
-                      className="ml-auto h-3.5 w-3.5 -translate-x-1 text-accent opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+                      <span className="hidden -translate-x-1 text-sm font-normal text-fg/75 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 lg:inline">
+                        {item.sub}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </header>
 
-          {/* PCではサイドバーの一番下。スマホではページの一番下に別で出す */}
-          <div className="mt-auto hidden lg:block">
-            <Link
-              href="/admin"
-              className="inline-block font-mono text-xs text-muted transition-colors hover:text-accent"
-            >
+          {/* 写真を見せるための余白。右下に、今出ている写真の詳細を出す */}
+          <div className="flex min-h-[38svh] flex-1 items-end justify-end pb-8 lg:min-h-24">
+            <HeroCaption className="text-right" />
+          </div>
+
+          <main>
+            <h2 className="mb-3 text-sm font-semibold">Pickup</h2>
+            <PickupList items={pickup} />
+          </main>
+
+          <footer className="mt-8 flex items-center justify-between font-mono text-[11px] text-fg/75">
+            <p>© {new Date().getFullYear()} keity</p>
+            <Link href="/admin" className="transition-colors hover:text-accent">
               admin
             </Link>
-            <p className="mt-4 font-mono text-[11px] text-muted">© {new Date().getFullYear()} keity</p>
-          </div>
-        </aside>
-
-        {/* スマホ：メニューと Pickup のあいだに写真を見せる。PCでは真ん中の列。
-            右下の角（PCでは画面の下端と右サイドバーの左端）に、今出ている写真の詳細を出す */}
-        <div className="relative z-10 h-[45vh] lg:h-auto">
-          <HeroCaption className="absolute bottom-0 right-0 max-w-full" />
+          </footer>
         </div>
-
-        {/* Pickup。PCでは右のサイドバー（半透明）。スマホでは上側をぼかして写真から背景色へつなぐ */}
-        <main className="relative z-10 bg-[linear-gradient(to_bottom,transparent,var(--color-canvas)_5rem)] px-6 pb-20 pt-16 lg:h-screen lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden lg:border-l lg:border-line lg:bg-canvas/55 lg:bg-none lg:px-8 lg:py-14 lg:backdrop-blur-md">
-          <div className="mb-6">
-            <p className="font-mono text-xs tracking-widest text-accent">おすすめ</p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight">Pickup</h2>
-          </div>
-          <PickupList items={pickup} />
-          <div className="mt-16 lg:hidden">
-            <Link
-              href="/admin"
-              className="inline-block font-mono text-xs text-muted transition-colors hover:text-accent"
-            >
-              admin
-            </Link>
-            <p className="mt-4 font-mono text-[11px] text-muted">© {new Date().getFullYear()} keity</p>
-          </div>
-        </main>
       </HeroProvider>
     </div>
   );

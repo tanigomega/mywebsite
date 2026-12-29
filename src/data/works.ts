@@ -14,6 +14,7 @@ export type Work = {
   tech: string[];
   url?: string; // 公開先やリポジトリ
   youtubeId?: string; // 例: https://www.youtube.com/watch?v=XXXX の XXXX。入れると個別ページで再生できます
+  updates?: { date: string; title: string }[]; // 更新履歴。新しいものを上に追加。入れると個別ページの下に出ます
 };
 
 export const works: Work[] = [
@@ -28,6 +29,9 @@ export const works: Work[] = [
       "Next.js（App Router）と Tailwind CSS で作っています。",
     ],
     tech: ["Next.js", "TypeScript", "Tailwind CSS"],
+    updates: [
+      { date: "2026.12", title: "Homepage Ver.1.0.0 公開" },
+    ],
   },
   {
     slug: "sample-unity-game",

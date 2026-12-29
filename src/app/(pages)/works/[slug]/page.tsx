@@ -74,6 +74,22 @@ export default async function WorkDetailPage(props: PageProps<"/works/[slug]">) 
             )}
           </aside>
         </div>
+        {work.updates && (
+          <section className="mt-20 border border-line p-6 sm:p-8">
+            <h2 className="text-lg font-semibold">Updates</h2>
+            <ul className="mt-5 divide-y divide-line border-t border-line text-sm">
+              {work.updates.map((item) => (
+                <li
+                  key={item.date + item.title}
+                  className="grid grid-cols-[80px_1fr] items-baseline gap-4 py-3"
+                >
+                  <span className="font-mono text-xs text-muted">{item.date}</span>
+                  <span>{item.title}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </article>
     </div>
   );

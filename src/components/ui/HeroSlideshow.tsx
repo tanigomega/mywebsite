@@ -61,11 +61,10 @@ export function HeroCaption({ className = "" }: { className?: string }) {
   return (
     <div
       key={photo.src} // 写真が変わるたびにフェードし直す
-      // 背景は透過率70%（色の濃さ30%）
-      className={`animate-fade-in bg-canvas/30 px-4 pb-2 pt-2.5 backdrop-blur-md ${className}`}
+      className={`animate-fade-in [text-shadow:0_0_10px_var(--color-canvas),0_1px_3px_var(--color-canvas)] ${className}`}
     >
       <p className="text-sm font-semibold">{photo.title}</p>
-      {meta && <p className="mt-0.5 font-mono text-[11px] text-muted">{meta}</p>}
+      {meta && <p className="mt-0.5 font-mono text-[11px] text-fg">{meta}</p>}
     </div>
   );
 }

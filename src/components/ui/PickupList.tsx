@@ -10,34 +10,30 @@ export type PickupItem = {
   image?: string;
 };
 
-// TOPの右側に出す新着。Works・Blog・Photos の最新を1つずつ並べる
+// TOPの下側に出すおすすめ。Works・Blog・Photos から1つずつ、PCでは横に並べる
 export default function PickupList({ items }: { items: PickupItem[] }) {
   return (
-    <ul className="border-t border-line">
+    <ul className="grid gap-x-8 lg:grid-cols-3">
       {items.map((item) => (
-        <li key={item.kind} className="border-b border-line">
-          <Link href={item.href} className="group block py-5">
+        <li key={item.kind} className="border-t border-fg/25">
+          <Link href={item.href} className="group flex items-start gap-4 py-4">
             {item.image && (
-              <div className="relative mb-4 aspect-[16/9] overflow-hidden rounded bg-panel">
-                <Image
-                  src={item.image}
-                  alt=""
-                  fill
-                  sizes="300px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded bg-panel">
+                <Image src={item.image} alt="" fill sizes="64px" className="object-cover" />
               </div>
             )}
-            <p className="font-mono text-[11px] tracking-widest">
-              <span className="text-accent">{item.kind}</span>
-              <span className="text-muted"> · {item.meta}</span>
-            </p>
-            <p className="mt-1.5 font-semibold transition-colors group-hover:text-accent">
-              {item.title}
-            </p>
-            {item.summary && (
-              <p className="mt-1 line-clamp-2 text-sm text-muted">{item.summary}</p>
-            )}
+            <div className="min-w-0">
+              <p className="font-mono text-[11px]">
+                <span className="text-accent">{item.kind}</span>
+                <span className="text-fg/75"> · {item.meta}</span>
+              </p>
+              <p className="mt-1 font-semibold transition-colors group-hover:text-accent">
+                {item.title}
+              </p>
+              {item.summary && (
+                <p className="mt-0.5 line-clamp-1 text-sm text-fg/75">{item.summary}</p>
+              )}
+            </div>
           </Link>
         </li>
       ))}
