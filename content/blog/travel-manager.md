@@ -1,0 +1,1 @@
+<iframe class="note-embed" src="https://note.com/embed/notes/n557f86b9b01a" style="border: 0; display: block; max-width: 99%; width: 494px; padding: 0px; margin: 10px 0px; position: static; visibility: visible;" height="400"></iframe><script async src="https://note.com/scripts/embed.js" charset="utf-8"></script>

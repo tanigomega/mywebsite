@@ -56,7 +56,7 @@ async function getPickup(): Promise<PickupItem[]> {
 // PC：左に名前とメニュー、下に Pickup を横並び
 // スマホ：名前とメニュー → 写真 → Pickup の順に縦に並べる
 export default async function Home() {
-  // 管理画面で選んだ写真。選んでいなければ site.ts の写真
+  // トップの写真（管理画面で選んだもの。選んでいなければ photos.ts で top: true のもの）
   const [heroPhotos, pickup] = await Promise.all([getHeroPhotos(), getPickup()]);
 
   return (
@@ -95,7 +95,7 @@ export default async function Home() {
                     {/* カーソルを載せると、日本語の補足が横に出る */}
                     <Link
                       href={item.href}
-                      className="group inline-flex items-baseline gap-3 py-1.5 font-semibold transition-colors hover:text-accent focus-visible:text-accent lg:text-2xl"
+                      className="group inline-flex items-baseline gap-3 py-1.5 font-semibold transition-colors hover:text-accent focus-visible:text-accent lg:text-[2rem]/9"
                     >
                       {item.label}
                       <span className="hidden -translate-x-1 text-sm font-normal text-fg/75 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 lg:inline">

@@ -12,13 +12,14 @@ export default async function BlogPage() {
   return (
     <div className="mx-auto max-w-6xl px-6">
       <PageHeader {...getNav("/blog")} />
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {posts.map((p) => (
-          <li key={p.slug}>
-            <PostCard post={p} />
-          </li>
-        ))}
-      </ul>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.map((p) => (
+            <li key={p.slug}>
+              <PostCard post={p} />
+            </li>
+          ))}
+        </ul>
+      <p className="mt-6 text-sm text-muted">求：文章を書くモチベ×∞</p>
     </div>
   );
 }

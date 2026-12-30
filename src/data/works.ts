@@ -26,15 +26,15 @@ export type Work = {
 export const works: Work[] = [
   {
     slug: "personal-website",
-    title: "Personal Website",
+    title: "このウェブサイト",
     categories: ["Personal", "Web"],
     year: "2026",
     summary: "Next.js と Tailwind CSS で作った個人サイト。このサイトです。",
     body: [
-      "自分の活動をまとめるための個人サイトです。",
-      "Next.js（App Router）と Tailwind CSS で作っています。",
+      "自分の活動をまとめる用、いわゆるポートフォリオにするために作った個人サイトです。",
+      "Next.jsで作りました。基本AI（Claude）に壁打ちしながら作っています。",
     ],
-    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
+    tech: ["Next.js", "TypeScript"],
     updates: [
       { date: "2026.12", title: "Homepage Ver.1.0.0 公開" },
     ],

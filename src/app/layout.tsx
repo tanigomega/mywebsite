@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
-import { DM_Mono, Noto_Sans_JP, Plus_Jakarta_Sans } from "next/font/google";
+import { DM_Mono, Noto_Sans_JP, Roboto_Condensed } from "next/font/google";
 import "./globals.css";
 import { siteName } from "@/data/site";
 
-// 英字用（本文・見出し）
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-});
-
-// 等幅（日付や小さなラベル）
-const dmMono = DM_Mono({
-  variable: "--font-dm-mono",
-  weight: ["400", "500"],
+// 英字用（本文・見出し）。縦長で細身のゴシック
+const robotoCondensed = Roboto_Condensed({
+  variable: "--font-roboto-condensed",
   subsets: ["latin"],
 });
 
@@ -21,6 +14,13 @@ const notoSansJp = Noto_Sans_JP({
   variable: "--font-noto-jp",
   subsets: ["latin"],
   preload: false, // 日本語フォントは大きいので、使う文字の分だけ後から読み込む
+});
+
+// 等幅（日付や小さなラベル）
+const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
+  weight: ["400", "500"],
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -40,7 +40,7 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body
-        className={`${jakarta.variable} ${dmMono.variable} ${notoSansJp.variable} min-h-screen font-sans antialiased`}
+        className={`${robotoCondensed.variable} ${notoSansJp.variable} ${dmMono.variable} min-h-screen font-sans antialiased`}
       >
         {children}
       </body>

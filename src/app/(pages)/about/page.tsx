@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "About" };
 // プロフィール項目（後から自由に増減・編集可能）
 const profile = [
   { label: "所属", value: "電気通信大学情報理工学域 I 類メディア情報学プログラム" },
-  { label: "誕生日", value: "2006年6月13日" },
+  { label: "誕生日", value: "6月13日" },
   { label: "年齢", value: "20歳" },
   { label: "趣味", value: "旅行, ゲーム, 推し活" },
 ];
@@ -65,7 +65,7 @@ export default function AboutPage() {
           <Avatar size={80} priority />
           <div>
             <p className="text-3xl font-semibold tracking-tight">Keity</p>
-            <p className="mt-1 font-mono text-sm text-muted">Kenshin Takahashi / tanigomega</p>
+            <p className="mt-1 font-mono text-sm text-muted">tanigomega</p>
           </div>
         </div>
         <dl className="mt-8 border-t border-line text-sm">

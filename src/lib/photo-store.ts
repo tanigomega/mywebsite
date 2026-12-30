@@ -52,7 +52,8 @@ export async function listHeroSrcs(): Promise<string[]> {
   try {
     return JSON.parse(await readFile(HERO_MANIFEST, "utf-8")) as string[];
   } catch {
-    return []; // まだ選んでいない
+    // 管理画面でまだ選んでいない（公開サイトもこちら）：photos.ts で top: true の写真
+    return codePhotos.filter((p) => p.top).map((p) => p.src);
   }
 }
 
