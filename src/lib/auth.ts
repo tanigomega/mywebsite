@@ -14,9 +14,18 @@ function getSecret() {
   return secret;
 }
 
-// 管理画面が使える状態か（.env.local の設定がそろっているか）
+// 管理画面のパスワード。公開サイト（Vercel）では誰でもログインを試せるので、短いものは使わせない
+const MIN_PUBLIC_PASSWORD = 16;
+function getPassword() {
+  const password = process.env.ADMIN_PASSWORD;
+  if (!password) return null;
+  if (process.env.VERCEL && password.length < MIN_PUBLIC_PASSWORD) return null;
+  return password;
+}
+
+// 管理画面が使える状態か（環境変数の設定がそろっているか）
 export function isAdminConfigured() {
-  return Boolean(process.env.ADMIN_PASSWORD) && getSecret() !== null;
+  return getPassword() !== null && getSecret() !== null;
 }
 
 // 文字列の長さに関係なく、同じ時間で比較する（比較時間から推測されないように）
@@ -27,7 +36,7 @@ function safeEqual(a: string, b: string) {
 }
 
 export function checkPassword(input: string) {
-  const password = process.env.ADMIN_PASSWORD;
+  const password = getPassword();
   if (!password) return false;
   return safeEqual(input, password);
 }
@@ -69,6 +78,8 @@ export async function isLoggedIn() {
 }
 
 // ---- 総当たり対策：同じ接続元から何度も間違えたらしばらく受け付けない ----
+// Vercel ではサーバーが複数に分かれることがあり、この回数は確実には数えられない。
+// 公開サイトでは、16文字以上のパスワードと Vercel の Firewall のルールもあわせて守る
 const MAX_FAILURES = 5;
 const LOCK_MS = 15 * 60 * 1000;
 const failures = new Map<string, { count: number; until: number }>();

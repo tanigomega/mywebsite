@@ -5,7 +5,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import {
   checkPassword,
   clearFailures,
@@ -16,7 +16,7 @@ import {
   isLoggedIn,
   recordFailure,
 } from "@/lib/auth";
-import { deletePhoto, savePhoto, setHero, UploadError } from "@/lib/photo-store";
+import { deletePhoto, PHOTOS_TAG, savePhoto, setHero, UploadError } from "@/lib/photo-store";
 
 export type FormState = { error?: string; message?: string } | undefined;
 
@@ -31,7 +31,7 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
   if (!isAdminConfigured()) {
     return {
       error:
-        ".env.local の設定が足りません。ADMIN_PASSWORD を入れ、SESSION_SECRET は32文字以上にしてください",
+        "環境変数の設定が足りません。ADMIN_PASSWORD を入れ（公開サイトでは16文字以上）、SESSION_SECRET は32文字以上にしてください",
     };
   }
   const key = await clientKey();
@@ -63,14 +63,17 @@ export async function uploadPhoto(_prev: FormState, formData: FormData): Promise
   const title = String(formData.get("title") ?? "").trim();
   const date = String(formData.get("date") ?? "").trim();
   const place = String(formData.get("place") ?? "").trim();
+  const takenAt = String(formData.get("takenAt") ?? "");
 
   if (!(file instanceof File)) return { error: "画像を選んでください" };
   if (!title) return { error: "タイトルを入れてください" };
   if (title.length > 100 || place.length > 100) return { error: "タイトルと場所は100文字までです" };
+  if (takenAt && !DATE_RE.test(takenAt)) return { error: "撮影日を読み取れませんでした" };
   if (date && !DATE_RE.test(date)) return { error: "日付の形式が正しくありません" };
 
   try {
-    const photo = await savePhoto(file, { title, date, place });
+    const photo = await savePhoto(file, { title, date, place, takenAt });
+    updateTag(PHOTOS_TAG);
     revalidatePath("/"); // TOPの Pickup に最新の写真が出る
     revalidatePath("/photos");
     revalidatePath("/admin");
@@ -88,6 +91,7 @@ export async function removePhoto(formData: FormData) {
   // randomUUID で作った id の形だけ受け付ける
   if (!/^[0-9a-f-]{36}$/.test(id)) return;
   await deletePhoto(id);
+  updateTag(PHOTOS_TAG);
   revalidatePath("/", "layout"); // トップの写真は子ページの背景にも使うので、全ページ更新する
 }
 
@@ -97,5 +101,6 @@ export async function toggleHero(formData: FormData) {
   const src = String(formData.get("src") ?? "");
   const on = formData.get("on") === "1";
   await setHero(src, on); // 実在する写真かどうかは setHero の中で確かめる
+  updateTag(PHOTOS_TAG);
   revalidatePath("/", "layout"); // 子ページの背景にも使うので、全ページ更新する
 }

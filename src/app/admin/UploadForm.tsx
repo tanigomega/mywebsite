@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useState } from "react";
 import { uploadPhoto } from "./actions";
+import { shrinkPhoto } from "./shrink-photo";
 
 const inputClass =
   "mt-2 block w-full rounded border border-line bg-panel px-3 py-2.5 outline-none focus:border-accent";
@@ -11,6 +12,17 @@ export default function UploadForm() {
   // 送信するとフォームは React が自動で空にするので、プレビューも一緒に消す
   const [state, action, pending] = useActionState(
     async (prev: Awaited<ReturnType<typeof uploadPhoto>>, formData: FormData) => {
+      try {
+        const original = formData.get("file");
+        if (original instanceof File) {
+          const { file, takenAt } = await shrinkPhoto(original);
+          formData.set("file", file);
+          if (takenAt) formData.set("takenAt", takenAt);
+        }
+      } catch {
+        setPreview(null);
+        return { error: "この画像は読み込めませんでした。JPEG か PNG にしてください" };
+      }
       const result = await uploadPhoto(prev, formData);
       setPreview(null);
       return result;

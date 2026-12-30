@@ -1,40 +1,43 @@
-// 管理画面からアップロードした写真の保存（ローカル保存版）。
-// 画像は public/uploads/、写真の情報は data/uploaded-photos.json、
-// トップに出す写真の選択は data/hero-photos.json に保存します。
-// どちらも .gitignore 済みなので GitHub には上がりません。
-// 公開するときは、この中身を Vercel Blob などの保存先に差し替えます（呼び出し側は変えなくてよい）。
+// 管理画面からアップロードした写真の追加・削除と、トップに出す写真の選択。
+// 実際の置き場所（フォルダか Vercel Blob か）は photo-storage.ts が決めます。
 // サーバーでだけ使います。
 
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { unstable_cache } from "next/cache";
 import sharp from "sharp";
 import { photos as codePhotos, type Photo } from "@/data/photos";
 import { profile } from "@/data/site";
+import { storage, usesBlob, type JsonName } from "@/lib/photo-storage";
 
 export type UploadedPhoto = Photo & { id: string; createdAt: string };
 
-const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
-const MANIFEST = path.join(process.cwd(), "data", "uploaded-photos.json");
-const HERO_MANIFEST = path.join(process.cwd(), "data", "hero-photos.json"); // トップに出す写真の src の一覧
+const UPLOADED = "uploaded-photos.json"; // アップロードした写真の情報
+const HERO = "hero-photos.json"; // トップに出す写真の src の一覧
 
 export const MAX_UPLOAD_BYTES = 20 * 1024 * 1024; // 20MB
 const MAX_EDGE = 2400; // 長い辺をこのサイズまで縮める
 
-export async function listUploadedPhotos(): Promise<UploadedPhoto[]> {
+// Blob を読む回数を減らすため、読んだ中身を使い回す。
+// 管理画面で変更したときは、actions.ts の updateTag(PHOTOS_TAG) ですぐ読み直す
+export const PHOTOS_TAG = "photos";
+const readCached = unstable_cache((name: JsonName) => storage.readJson<unknown>(name), ["photo-json"], {
+  tags: [PHOTOS_TAG],
+  revalidate: 6 * 60 * 60,
+});
+
+// 表示用に読む。読めなくても（Blob の無料枠を超えたときなど）サイトは止めず、photos.ts の写真だけで表示する
+async function readForDisplay<T>(name: JsonName): Promise<T | null> {
   try {
-    return JSON.parse(await readFile(MANIFEST, "utf-8")) as UploadedPhoto[];
-  } catch {
-    return []; // まだ1枚もアップロードしていない
+    return (await (usesBlob ? readCached(name) : storage.readJson(name))) as T | null;
+  } catch (e) {
+    console.error(`${name} を読み込めませんでした`, e);
+    return null;
   }
 }
 
-async function writeJson(file: string, data: unknown) {
-  await mkdir(path.dirname(file), { recursive: true });
-  await writeFile(file, JSON.stringify(data, null, 2) + "\n", "utf-8");
+export async function listUploadedPhotos(): Promise<UploadedPhoto[]> {
+  return (await readForDisplay<UploadedPhoto[]>(UPLOADED)) ?? [];
 }
-
-const saveManifest = (list: UploadedPhoto[]) => writeJson(MANIFEST, list);
 
 // photos.ts に書いた写真 ＋ 管理画面からアップロードした写真
 export async function listAllPhotos(): Promise<Photo[]> {
@@ -49,13 +52,11 @@ export async function listAllPhotos(): Promise<Photo[]> {
 
 // トップに出すと選んだ写真の src
 export async function listHeroSrcs(): Promise<string[]> {
-  try {
-    return JSON.parse(await readFile(HERO_MANIFEST, "utf-8")) as string[];
-  } catch {
-    // 管理画面でまだ選んでいない（公開サイトもこちら）：photos.ts で top: true の写真
-    return codePhotos.filter((p) => p.top).map((p) => p.src);
-  }
+  return (await readForDisplay<string[]>(HERO)) ?? defaultHeroSrcs();
 }
+
+// 管理画面でまだ選んでいないとき：photos.ts で top: true の写真
+const defaultHeroSrcs = () => codePhotos.filter((p) => p.top).map((p) => p.src);
 
 // トップに出す写真。右下の枠に出す詳細（タイトル・場所・撮影日）もいっしょに渡す
 export type HeroPhoto = { src: string; alt: string; title?: string; place?: string; date?: string };
@@ -82,8 +83,10 @@ export async function getHeroPhotos(): Promise<HeroPhoto[]> {
 export async function setHero(src: string, on: boolean) {
   // 実在する写真の src だけを受け付ける
   if (!(await listAllPhotos()).some((p) => p.src === src)) return;
-  const rest = (await listHeroSrcs()).filter((s) => s !== src);
-  await writeJson(HERO_MANIFEST, on ? [...rest, src] : rest);
+  await storage.updateJson<string[]>(HERO, (current) => {
+    const rest = (current ?? defaultHeroSrcs()).filter((s) => s !== src);
+    return on ? [...rest, src] : rest;
+  });
 }
 
 // 写真に記録されている撮影日（EXIF の "2025:08:31 18:08:42"）を "2025-08-31" にする
@@ -96,7 +99,8 @@ export class UploadError extends Error {}
 
 export async function savePhoto(
   file: File,
-  info: { title: string; date?: string; place?: string },
+  // takenAt：ブラウザで縮小すると撮影日の記録が消えるので、縮小前に読んだものを受け取る
+  info: { title: string; date?: string; place?: string; takenAt?: string },
 ): Promise<UploadedPhoto> {
   if (file.size === 0) throw new UploadError("画像が選ばれていません");
   if (file.size > MAX_UPLOAD_BYTES) throw new UploadError("画像が大きすぎます（20MBまで）");
@@ -120,32 +124,38 @@ export async function savePhoto(
   }
 
   const id = randomUUID();
-  const fileName = `${id}.jpg`;
-  await mkdir(UPLOAD_DIR, { recursive: true });
-  await writeFile(path.join(UPLOAD_DIR, fileName), jpeg);
+  const src = await storage.saveImage(id, jpeg);
 
   const photo: UploadedPhoto = {
     id,
-    src: `/uploads/${fileName}`,
+    src,
     title: info.title,
-    date: info.date || exifDate || new Date().toISOString().slice(0, 10),
+    date: info.date || info.takenAt || exifDate || new Date().toISOString().slice(0, 10),
     place: info.place || undefined,
     createdAt: new Date().toISOString(),
   };
-  await saveManifest([photo, ...(await listUploadedPhotos())]);
+  try {
+    await storage.updateJson<UploadedPhoto[]>(UPLOADED, (current) => [photo, ...(current ?? [])]);
+  } catch (e) {
+    // 一覧に載せられなかった画像は、どこからも見えないまま残るので消しておく
+    await storage.deleteImage(id).catch(() => {});
+    throw e;
+  }
   return photo;
 }
 
 export async function deletePhoto(id: string) {
-  const list = await listUploadedPhotos();
-  const target = list.find((p) => p.id === id);
+  const target = ((await storage.readJson<UploadedPhoto[]>(UPLOADED)) ?? []).find((p) => p.id === id);
   if (!target) return;
-  // id は自分で作った UUID だけを受け付けるので、ほかの場所のファイルは消せない
-  await rm(path.join(UPLOAD_DIR, `${target.id}.jpg`), { force: true });
-  await saveManifest(list.filter((p) => p.id !== id));
   // トップの写真に選ばれていたら外す
-  const heroSrcs = await listHeroSrcs();
-  if (heroSrcs.includes(target.src)) {
-    await writeJson(HERO_MANIFEST, heroSrcs.filter((s) => s !== target.src));
+  if ((await storage.readJson<string[]>(HERO))?.includes(target.src)) {
+    await storage.updateJson<string[]>(HERO, (current) =>
+      (current ?? defaultHeroSrcs()).filter((s) => s !== target.src),
+    );
   }
+  await storage.updateJson<UploadedPhoto[]>(UPLOADED, (current) =>
+    (current ?? []).filter((p) => p.id !== id),
+  );
+  // id は自分で作った UUID だけを受け付けるので、ほかの場所のファイルは消せない
+  await storage.deleteImage(target.id);
 }
