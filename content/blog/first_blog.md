@@ -2,7 +2,7 @@
 title: 自分のウェブサイトが出来たぞ！
 date: 2027-01-01
 tags: [日記]
-summary: 俺のボートフォリオサイト、始動…
+summary: 俺のポートフォリオサイト、始動…
 image: /images/icon-torii.jpg
 ---
 
