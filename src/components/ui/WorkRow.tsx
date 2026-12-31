@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
 import type { Work } from "@/data/works";
+import XPosts from "./XPosts";
 
 const linkClass =
   "inline-flex items-center gap-1.5 border-b border-muted transition-colors hover:border-accent hover:text-accent";
@@ -24,9 +25,14 @@ export default function WorkRow({ work }: { work: Work }) {
           {work.year}
           <span className="sm:hidden"> · {work.categories.join(" / ")}</span>
         </span>
-        <h2 className="col-start-1 mt-1 text-xl font-semibold tracking-tight sm:col-start-2 sm:mt-0 sm:text-2xl">
-          {work.title}
-        </h2>
+        <div className="col-start-1 mt-1 sm:col-start-2 sm:mt-0">
+          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{work.title}</h2>
+          {work.summary && <p className="mt-1 text-sm text-fg/75">{work.summary}</p>}
+          {/* 使ったソフトや技術。閉じたままでも見えるように、ここに出す */}
+          {work.tech.length > 0 && (
+            <p className="mt-1.5 font-mono text-xs text-muted">{work.tech.join(" / ")}</p>
+          )}
+        </div>
         <span className="hidden font-mono text-xs text-muted sm:inline">{work.categories.join(" / ")}</span>
         <Plus
           aria-hidden
@@ -62,12 +68,13 @@ export default function WorkRow({ work }: { work: Work }) {
             <p key={i}>{p}</p>
           ))}
         </div>
-        <p className="font-mono text-xs text-muted">{work.tech.join(" / ")}</p>
+        {/* 開くまでは X に接続しない */}
+        {work.posts && open && <XPosts urls={work.posts} />}
         {(work.url || work.blog) && (
           <div className="flex flex-wrap gap-6">
             {work.url && (
               <a href={work.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                見てみる
+                {work.urlLabel ?? "リンク"}
                 <ArrowUpRight aria-hidden strokeWidth={1.5} className="h-4 w-4" />
               </a>
             )}
