@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import BackLink from "@/components/ui/BackLink";
 import Markdown from "@/components/ui/Markdown";
+import { siteName } from "@/data/site";
 import { getPost, getPosts } from "@/lib/posts";
 
 export async function generateStaticParams() {
@@ -10,7 +11,19 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  return { title: (await getPost(slug))?.title ?? "Blog" };
+  const post = await getPost(slug);
+  if (!post) return { title: "Blog" };
+  return {
+    title: post.title,
+    description: post.summary,
+    // X などに記事を貼ったときのカード。記事に image があれば、その画像を出す
+    openGraph: {
+      siteName,
+      type: "article",
+      locale: "ja_JP",
+      ...(post.image && { images: post.image }),
+    },
+  };
 }
 
 export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {

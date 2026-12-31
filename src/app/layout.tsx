@@ -23,12 +23,21 @@ const dmMono = DM_Mono({
   subsets: ["latin"],
 });
 
+// 公開サイトのURL。Vercel が自動で入れる値なので、独自ドメインにしたらそちらに変わる
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: siteName,
     template: `%s | ${siteName}`,
   },
   description: "Keity（tanigomega）の個人サイト",
+  // X などにリンクを貼ったときのカード。画像は同じフォルダの opengraph-image.jpg
+  openGraph: { siteName, type: "website", locale: "ja_JP" },
+  twitter: { card: "summary_large_image" },
 };
 
 // TOPはサイドバー、子ページはヘッダー付きなので、ここでは共通部分だけ
