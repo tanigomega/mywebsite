@@ -10,11 +10,18 @@ import { getNav } from "@/data/site";
 export const metadata: Metadata = { title: "About" };
 
 // プロフィール項目（後から自由に増減・編集可能）
-const profile = [
+type Item = { text: string; href?: string };
+const profile: { label: string; value: string | Item[] }[] = [
   { label: "所属", value: "電気通信大学情報理工学域 I 類メディア情報学プログラム" },
   { label: "誕生日", value: "6月13日" },
   { label: "年齢", value: "20歳" },
+  { label: "出身地", value: "新潟県長岡市"},
   { label: "趣味", value: "旅行, ゲーム, 推し活" },
+  { label: "推しキャラ", value:[{text:"花隈千冬（tokyo6/小樽潮風高校Project）" , href:"https://tokyo6.tokyo/hanakumachifuyu/"}, 
+                          {text:"小豆沢こはね（プロセカ）", href:"https://pjsekai.sega.jp/character/unite03/kohane/index.html"}, 
+                          {text:"下呂美月（温泉むすめ）", href:"https://onsen-musume.jp/character/gero_mitsuki"}
+
+  ]},
 ];
 
 // スキル一覧
@@ -75,7 +82,27 @@ export default function AboutPage() {
               className="grid grid-cols-[80px_1fr] gap-4 border-b border-line py-3"
             >
               <dt className="text-muted">{p.label}</dt>
-              <dd>{p.value}</dd>
+              <dd>
+                {typeof p.value === "string"
+                  ? p.value
+                  : p.value.map((item, i) => (
+                      <span key={item.text}>
+                        {i > 0 && ", "}
+                        {item.href ? (
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="border-b border-muted transition-colors hover:border-accent hover:text-accent"
+                          >
+                            {item.text}
+                          </a>
+                        ) : (
+                          item.text
+                        )}
+                      </span>
+                    ))}
+              </dd>
             </div>
           ))}
         </dl>

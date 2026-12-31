@@ -8,7 +8,6 @@ export default function MyHomepage() {
   return (
     <main
       className="min-h-screen p-4"
-      style={{ backgroundImage: "url(/images/otaku.jpg)" }}
     >
       <h1 className="my-5 text-3xl font-bold">My homepage</h1>
 
