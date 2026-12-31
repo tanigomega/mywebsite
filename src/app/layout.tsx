@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Mono, Noto_Sans_JP, Roboto_Condensed } from "next/font/google";
 import "./globals.css";
-import { siteName } from "@/data/site";
+import { siteName, siteUrl } from "@/data/site";
 
 // 英字用（本文・見出し）。縦長で細身のゴシック
 const robotoCondensed = Roboto_Condensed({
@@ -22,11 +22,6 @@ const dmMono = DM_Mono({
   weight: ["400", "500"],
   subsets: ["latin"],
 });
-
-// 公開サイトのURL。Vercel が自動で入れる値なので、独自ドメインにしたらそちらに変わる
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
