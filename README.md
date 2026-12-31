@@ -5,3 +5,7 @@
 
 READMEって自我を出していい場所なのかな、ちょっとよくわかっていないけどこんな感じで書いてみました。
 書きたいことが出てきたら更新します！
+
+## このページを作るにおいてのリファレンス
+- 温泉むすめ公式サイト https://onsen-musume.jp/
+- TOKYO6 ENTERTAINMENT 公式サイト https://tokyo6.tokyo/
