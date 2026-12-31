@@ -19,7 +19,10 @@ export default async function BlogPage() {
             </li>
           ))}
         </ul>
-      <p className="mt-6 text-sm text-muted">求：文章を書くモチベ×∞</p>
+      <p className="mt-6 text-sm text-muted">
+        求：文章を書くモチベ×∞<br />
+        譲：最大級の感謝
+      </p>
     </div>
   );
 }

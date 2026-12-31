@@ -20,26 +20,30 @@ export default function PostCard({ post }: { post: Post }) {
             <ArrowUpRight aria-hidden strokeWidth={1.5} className="h-4 w-4" />
           </span>
         )}
+        {/* noteの記事と高さが揃うように、タグは「note」と同じ右上に出す */}
+        {!externalUrl && post.tags.length > 0 && (
+          <ul className="flex min-w-0 flex-wrap justify-end gap-x-3 text-accent">
+            {post.tags.map((t) => (
+              <li key={t}>#{t}</li>
+            ))}
+          </ul>
+        )}
       </div>
       <div className="mt-3 flex items-start gap-4">
-        <h2 className="min-w-0 flex-1 text-lg font-semibold leading-snug transition-colors group-hover:text-accent">
-          {post.title}
-        </h2>
+        <div className="min-w-0 flex-1">
+          <h2 className="text-lg font-semibold leading-snug transition-colors group-hover:text-accent">
+            {post.title}
+          </h2>
+          {post.summary && (
+            <p className="mt-1 line-clamp-2 text-xs leading-snug text-fg/75">{post.summary}</p>
+          )}
+        </div>
         {post.image && (
           <div className="relative aspect-[4/3] w-28 shrink-0">
             <Image src={post.image} alt="" fill sizes="112px" className="object-cover" />
           </div>
         )}
       </div>
-      {post.tags.length > 0 && (
-        <ul className="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-6">
-          {post.tags.map((t) => (
-            <li key={t} className="font-mono text-[11px] text-accent">
-              #{t}
-            </li>
-          ))}
-        </ul>
-      )}
     </Link>
   );
 }

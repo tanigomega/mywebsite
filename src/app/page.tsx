@@ -35,6 +35,7 @@ async function getPickup(): Promise<PickupItem[]> {
       href: post.externalUrl ?? `/blog/${post.slug}`,
       title: post.title,
       meta: dot(post.date),
+      summary: post.summary,
       image: post.image,
     });
   }

@@ -15,7 +15,8 @@ export type Post = {
   title: string;
   tags: string[];
   content: string; // Markdown の本文
-  image?: string;
+  summary?: string; // 一覧の題名の下に出る短い説明
+  image?: string; // 一覧に出る画像
   externalUrl?: string; // note の記事なら、その URL
 };
 
@@ -29,6 +30,8 @@ async function parsePost(file: string, raw: string): Promise<Post> {
     title?: unknown;
     date?: unknown;
     tags?: unknown;
+    summary?: unknown;
+    image?: unknown;
   };
   const content = match ? match[2] : text;
 
@@ -41,13 +44,18 @@ async function parsePost(file: string, raw: string): Promise<Post> {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) && !(note && !date)) {
     throw new Error(`content/blog/${file}：date は 2026-12-30 の形で書いてください`);
   }
+  const image = meta.image ? String(meta.image) : note?.image;
+  if (meta.image && !image?.startsWith("/")) {
+    throw new Error(`content/blog/${file}：image は /images/blog/〇〇.jpg の形で書いてください`);
+  }
   return {
     slug: file.replace(/\.md$/, ""),
     date,
     title,
     tags: Array.isArray(meta.tags) ? meta.tags.map(String) : [],
     content,
-    image: note?.image,
+    summary: meta.summary ? String(meta.summary) : undefined,
+    image,
     externalUrl: note?.url,
   };
 }
