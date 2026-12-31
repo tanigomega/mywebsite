@@ -37,7 +37,7 @@ export const works: Work[] = [
       "「アクセラレイト」の映像制作と「Ours」の照明制作を担当いたしました！",
       "映像はAviutl2とBlender,ライブ照明はDaslight5を用いて制作しました",
       "最高のスタートと最高のトリを飾れたかなと思います！",
-      "楽しかった！ありがとうございました！",
+      "めっちゃ楽しかった！ご来場ありがとうございました！",
     ],
     posts:["https://x.com/tanigomega/status/2132062827053793583?EC=BI8HXkpb5Zay88eX4VU&s=20"],
     tech: ["Aviutl2", "Blender","Daslight5"],
@@ -56,7 +56,8 @@ export const works: Work[] = [
     url:"https://github.com/tanigomega/mywebsite",
     urlLabel:"GitHub",
     updates: [
-      { date: "2026.12", title: "Homepage Ver.1.0.0 公開" },
+      { date: "2027.01.01", title: "Homepage Ver.1.0.1 軽微な修正、Xにリンクを貼ったときのカードに対応" },
+      { date: "2026.12.31", title: "Homepage Ver.1.0.0 サイトを公開" },
     ],
   },
 ];
