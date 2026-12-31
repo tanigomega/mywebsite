@@ -30,9 +30,10 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description: "Keity（tanigomega）の個人サイト",
-  // X などにリンクを貼ったときのカード。画像は同じフォルダの opengraph-image.jpg
+  // リンクを貼ったときのカード。画像は同じフォルダにある
+  // X：twitter-image.jpg（正方形）、それ以外：opengraph-image.jpg（横長）
   openGraph: { siteName, type: "website", locale: "ja_JP" },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary" }, // 左に小さい画像。"summary_large_image" にすると大きい画像になる
 };
 
 // TOPはサイドバー、子ページはヘッダー付きなので、ここでは共通部分だけ

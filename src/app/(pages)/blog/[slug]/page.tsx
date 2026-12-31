@@ -23,6 +23,7 @@ export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promis
       locale: "ja_JP",
       ...(post.image && { images: post.image }),
     },
+    twitter: { card: "summary", ...(post.image && { images: post.image }) },
   };
 }
 
