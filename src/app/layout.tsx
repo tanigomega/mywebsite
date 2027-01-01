@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { DM_Mono, Noto_Sans_JP, Roboto_Condensed } from "next/font/google";
 import "./globals.css";
 import { siteName, siteUrl } from "@/data/site";
@@ -48,6 +49,8 @@ export default function RootLayout({
         className={`${robotoCondensed.variable} ${notoSansJp.variable} ${dmMono.variable} min-h-screen font-sans antialiased`}
       >
         {children}
+        {/* アクセス解析（Vercel Web Analytics）。Vercel で公開したサイトでだけ記録される */}
+        <Analytics />
       </body>
     </html>
   );
