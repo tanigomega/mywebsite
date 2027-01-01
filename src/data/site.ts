@@ -3,8 +3,8 @@
 export const siteName = "Keity's homepage";
 
 // 公開サイトのURL。リンクを貼ったときのカードの画像に使います。
-// tanigomega-kt.jp が開けるようになったら書き換えてください（開けないURLにすると画像が出ません）
-export const siteUrl = "https://tanigomega.vercel.app";
+// ドメインを変えたら書き換えてください（開けないURLにすると画像が出ません）
+export const siteUrl = "https://tanigomega-kt.jp";
 
 export const profile = {
   name: "Keity",
