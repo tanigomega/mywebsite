@@ -21,7 +21,7 @@ async function getPickup(): Promise<PickupItem[]> {
   const work = pickRandom(works);
   if (work) {
     items.push({
-      kind: "WORKS",
+      kind: "PROJECTS",
       href: `/works#${work.slug}`,
       title: work.title,
       meta: `${work.categories.join(" / ")} · ${work.year}`,

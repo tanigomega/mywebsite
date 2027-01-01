@@ -55,7 +55,8 @@ export const works: Work[] = [
     tech: ["Next.js", "TypeScript"],
     url:"https://github.com/tanigomega/mywebsite",
     urlLabel:"GitHub",
-    updates: [
+        updates: [
+      { date: "2027.01.01", title: "Homepage Ver.1.1.0 相互リンクしている友達のサイトを紹介する欄を追加" },
       { date: "2027.01.01", title: "Homepage Ver.1.0.1 軽微な修正、Xにリンクを貼ったときのカードに対応" },
       { date: "2026.12.31", title: "Homepage Ver.1.0.0 サイトを公開" },
     ],

@@ -4,7 +4,7 @@ import WorksList from "@/components/ui/WorksList";
 import { works } from "@/data/works";
 import { getNav } from "@/data/site";
 
-export const metadata: Metadata = { title: "Works" };
+export const metadata: Metadata = { title: "Projects" };
 
 export default function WorksPage() {
   return (

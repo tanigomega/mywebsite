@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Award } from "lucide-react";
 import Avatar from "@/components/ui/Avatar";
 import BrandIcon from "@/components/ui/BrandIcon";
+import FriendList from "@/components/ui/FriendList";
 import PageHeader from "@/components/ui/PageHeader";
 import SkillIcon from "@/components/ui/SkillIcon";
+import { friends } from "@/data/friends";
 import { visibleLinks } from "@/data/links";
 import { getNav } from "@/data/site";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "Profile" };
 
 // プロフィール項目（後から自由に増減・編集可能）
 type Item = { text: string; href?: string };
@@ -165,6 +167,13 @@ export default function AboutPage() {
           ))}
         </ul>
       </Row>
+
+      {/* 中身は src/data/friends.ts */}
+      {friends.length > 0 && (
+        <Row title="FRIENDS">
+          <FriendList friends={friends} />
+        </Row>
+      )}
     </div>
   );
 }

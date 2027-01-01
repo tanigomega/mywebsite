@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export type PickupItem = {
-  kind: "WORKS" | "BLOG" | "PHOTOS";
+  kind: "PROJECTS" | "BLOG" | "PHOTOS";
   href: string;
   title: string;
   meta: string; // 日付や年
