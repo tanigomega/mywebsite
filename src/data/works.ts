@@ -30,7 +30,7 @@ export const works: Work[] = [
     slug: "MIKUEC2026",
     title: "MIKUEC2026制作レポ",
     categories: ["Circles", "3DCG", "Movie", "Others"],
-    year: "2026",
+    year: "2026.12",
     summary: "VLLでのライブの制作レポ",
     body: [
       "MIKUEC2026では",
@@ -46,7 +46,7 @@ export const works: Work[] = [
     slug: "personal-website",
     title: "このウェブサイト",
     categories: ["Personal", "Web"],
-    year: "2026",
+    year: "2026.12",
     summary: "Next.js で作った個人サイト。このサイトのことです。",
     body: [
       "自分の活動をまとめる用、いわゆるポートフォリオにするために作った個人サイトです。",
